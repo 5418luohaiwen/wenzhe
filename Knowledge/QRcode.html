@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>二维码识别</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../style sheet.css">
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            user-select: text;
+        }
+        [hidden] { display: none !important; }
+
+        /* 拖拽区 —— 与 AI文字处理 的输入框同尺寸同风格 */
+        .drop-zone {
+            width: 100%;
+            height: 250px;
+            padding: 8px;
+            border: 2px dashed #e1e5e9;
+            border-radius: 10px;
+            background: #f9f9f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+        .drop-zone:hover,
+        .drop-zone:focus {
+            border-color: #4facfe;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+        }
+        .drop-zone.dragover {
+            border-color: #4facfe;
+            border-style: solid;
+            background: #f0f7ff;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.2);
+        }
+        .drop-zone.has-image {
+            border-style: solid;
+            background: white;
+        }
+        .drop-hint {
+            text-align: center;
+            color: #6c757d;
+            user-select: none;
+            pointer-events: none;
+        }
+        .drop-hint .drop-icon {
+            font-size: 42px;
+            margin-bottom: 6px;
+        }
+        .drop-hint p {
+            margin: 6px 0;
+            font-size: 15px;
+        }
+        .drop-hint strong {
+            color: #333;
+            font-size: 18px;
+        }
+        #preview {
+            display: block;
+            max-width: 100%;
+            max-height: 100%;
+            margin: auto;
+            border-radius: 6px;
+        }
+
+        /* 识别结果 */
+        .output-display .placeholder {
+            color: #6c757d;
+        }
+        .qr-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px;
+            margin-bottom: 8px;
+            background: white;
+            border: 1px solid #e1e5e9;
+            border-radius: 8px;
+        }
+        .qr-index {
+            flex: none;
+            width: 26px;
+            height: 26px;
+            line-height: 26px;
+            text-align: center;
+            border-radius: 50%;
+            background: #4facfe;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .qr-body {
+            flex: 1;
+            min-width: 0;
+        }
+        .qr-text {
+            word-break: break-all;
+            font-size: 15px;
+            line-height: 1.5;
+            color: #333;
+        }
+        .qr-text a {
+            color: #1a73e8;
+            text-decoration: underline;
+        }
+        .qr-meta {
+            margin-top: 4px;
+            font-size: 12px;
+            color: #6c757d;
+        }
+        .qr-actions {
+            flex: none;
+            display: flex;
+            gap: 6px;
+        }
+        .qr-actions button {
+            padding: 6px 10px;
+            font-size: 13px;
+            border-radius: 6px;
+        }
+        .btn-open {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+        .btn-copy {
+            background: #f8f9fa;
+            color: #6c757d;
+            border: 1px solid #dee2e6 !important;
+        }
+        .btn-open:hover { box-shadow: 0 3px 10px rgba(79, 172, 254, 0.4); }
+        .btn-copy:hover { background: #e9ecef; }
+
+        /* 主按钮：沿用 AI文字处理 的配色 */
+        #choose-btn {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            flex: 1;
+        }
+        #choose-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(79, 172, 254, 0.4);
+        }
+        #clipboard-btn {
+            background: linear-gradient(135deg, #a8e6cf 0%, #56ab91 100%);
+            color: white;
+            flex: 1;
+        }
+        #clipboard-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(88, 171, 145, 0.4);
+        }
+        #qr-clear-btn {
+            background: #f8f9fa;
+            color: #6c757d;
+            border: 1px solid #dee2e6;
+            flex: 1;
+        }
+        #qr-clear-btn:hover { background: #e9ecef; }
+
+        @media (max-width: 850px) {
+            .drop-zone { height: 180px; }
+            .qr-actions { flex-direction: column; }
+            .qr-actions button { width: auto; padding: 8px 10px; font-size: 13px; }
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="">
+        <div class="logo">
+            <img src="../Icon/Logo2.jpg" width="60px" alt="玟喆生物">
+            <ul>
+                <li>WZ</li>
+                <li>Biotech</li>
+            </ul>
+        </div>
+    </a>
+    <div class="title">
+        二维码识别
+        <a href="./Knowledge catalogue.html"><img src="../Icon/Experiment.jpg" height="78px" alt="返回学习目录"></a>
+    </div>
+
+    <div class="container">
+        <div class="main-content">
+            <div class="input-section">
+                <h2>放入截图</h2>
+                <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="拖拽、粘贴或点击选择含二维码的图片">
+                    <div id="drop-hint" class="drop-hint">
+                        <div class="drop-icon">🖼️</div>
+                        <p><strong>拖拽截图到这里</strong></p>
+                        <p>或按 <span class="paste-key">Ctrl+V</span> 粘贴 · 点击选择图片</p>
+                        <p style="font-size: 13px;">支持一次放入多张，一张图里有多个码也能识别</p>
+                    </div>
+                    <canvas id="preview" hidden></canvas>
+                </div>
+                <input type="file" id="file-input" accept="image/*" multiple hidden>
+                <div class="language-info">
+                    <span class="language-flag">🔍</span>
+                    <span id="status-text">等待图片...</span>
+                </div>
+                <div class="controls">
+                    <div class="button-group">
+                        <button id="choose-btn">选择图片</button>
+                        <button id="clipboard-btn">读取剪贴板</button>
+                        <button id="qr-clear-btn">清空</button>
+                    </div>
+                </div>
+                <div class="shortcut-hint">提示: 截图后直接按 <span class="paste-key">Ctrl+V</span> 即可识别，无需保存图片</div>
+            </div>
+
+            <div class="output-section">
+                <h2>识别结果</h2>
+                <div id="output-display" class="output-display">
+                    <span class="placeholder">识别结果将显示在这里...</span>
+                </div>
+                <div class="language-info">
+                    <span class="language-flag">🔒</span>
+                    <span>图片只在你的浏览器里处理，不会上传到服务器</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <p id="loading-text">正在识别，请稍候...</p>
+        </div>
+
+        <div id="error-message" class="error"></div>
+        <div id="success-message" class="success"></div>
+
+        <footer>
+            解码基于开源库 jsQR (Apache-2.0) | 识别结果请自行确认后再打开<br>
+            如有疑问请发送邮件至<a href="mailto:service@wzbiotech.cn">service@wzbiotech.cn</a><br>
+            &copy;上海玟喆生物科技有限公司 <br>
+            地址：上海市青浦区公园路348号7层
+        </footer>
+    </div>
+
+    <script>
+        // ===== 解码库加载：先找本地 jsQR.js，再依次尝试国内镜像和国际 CDN =====
+        const LIB_SOURCES = [
+            './jsQR.js',
+            'https://registry.npmmirror.com/jsqr/1.4.0/files/dist/jsQR.js',
+            'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js',
+            'https://unpkg.com/jsqr@1.4.0/dist/jsQR.js'
+        ];
+        let libPromise = null;
+
+        function loadScript(src) {
+            return new Promise((resolve, reject) => {
+                const s = document.createElement('script');
+                s.src = src;
+                s.onload = () => (window.jsQR ? resolve() : reject());
+                s.onerror = () => { s.remove(); reject(); };
+                document.head.appendChild(s);
+            });
+        }
+
+        function ensureLib() {
+            if (window.jsQR) return Promise.resolve();
+            if (!libPromise) {
+                libPromise = (async () => {
+                    for (const src of LIB_SOURCES) {
+                        try { await loadScript(src); return; } catch (e) { /* 试下一个 */ }
+                    }
+                    libPromise = null;
+                    throw new Error('识别组件加载失败，请检查网络后重试');
+                })();
+            }
+            return libPromise;
+        }
+
+        // ===== DOM =====
+        const $ = id => document.getElementById(id);
+        const dropZone = $('drop-zone');
+        const dropHint = $('drop-hint');
+        const preview = $('preview');
+        const fileInput = $('file-input');
+        const output = $('output-display');
+        const statusText = $('status-text');
+        const loading = $('loading');
+        const loadingText = $('loading-text');
+        const errorMessage = $('error-message');
+        const successMessage = $('success-message');
+
+        // Mac 显示 ⌘+V
+        if (/Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent)) {
+            document.querySelectorAll('.paste-key').forEach(el => el.textContent = '⌘+V');
+        }
+
+        // ===== 工具函数 =====
+        const nextFrame = () => new Promise(r => setTimeout(r, 30));
+
+        function loadImage(file) {
+            return new Promise((resolve, reject) => {
+                const url = URL.createObjectURL(file);
+                const img = new Image();
+                img.onload = () => resolve({ img, url });
+                img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('图片无法读取，请换一张试试')); };
+                img.src = url;
+            });
+        }
+
+        function expandPolygon(pts, k) {
+            const cx = pts.reduce((a, p) => a + p.x, 0) / pts.length;
+            const cy = pts.reduce((a, p) => a + p.y, 0) / pts.length;
+            return pts.map(p => ({ x: cx + (p.x - cx) * k, y: cy + (p.y - cy) * k }));
+        }
+
+        function dedupe(list) {
+            const seen = new Set();
+            return list.filter(c => (seen.has(c.text) ? false : (seen.add(c.text), true)));
+        }
+
+        // ===== 核心：识别一张图里的所有二维码 =====
+        async function decodeImage(img) {
+            const W = img.naturalWidth, H = img.naturalHeight;
+
+            // 1) 浏览器原生识别（Mac / 安卓 Chrome 等支持），速度快且支持多码
+            if ('BarcodeDetector' in window) {
+                try {
+                    const formats = await BarcodeDetector.getSupportedFormats();
+                    if (formats.includes('qr_code')) {
+                        const codes = await new BarcodeDetector({ formats: ['qr_code'] }).detect(img);
+                        const found = codes
+                            .filter(c => c.rawValue)
+                            .map(c => ({ text: c.rawValue, points: c.cornerPoints.map(p => ({ x: p.x, y: p.y })) }));
+                        if (found.length) return dedupe(found);
+                    }
+                } catch (e) { /* 回落到 jsQR */ }
+            }
+
+            // 2) jsQR：多尺度 + 逐个遮盖，找出图中所有码
+            await ensureLib();
+            const maxDim = Math.max(W, H);
+            const base = Math.min(1, 2400 / maxDim);
+            const scales = [base];
+            if (maxDim * base > 900) scales.push(base * 0.5);
+            if (maxDim < 700) scales.push(2);
+
+            for (const s of scales) {
+                const w = Math.max(1, Math.round(W * s));
+                const h = Math.max(1, Math.round(H * s));
+                const cv = document.createElement('canvas');
+                cv.width = w; cv.height = h;
+                const ctx = cv.getContext('2d', { willReadFrequently: true });
+                ctx.fillStyle = '#fff';
+                ctx.fillRect(0, 0, w, h);            // 透明 PNG 先垫白底
+                ctx.drawImage(img, 0, 0, w, h);
+
+                const found = [];
+                for (let i = 0; i < 10; i++) {
+                    await nextFrame();
+                    const data = ctx.getImageData(0, 0, w, h);
+                    const code = jsQR(data.data, w, h, { inversionAttempts: 'attemptBoth' });
+                    if (!code) break;
+                    const L = code.location;
+                    const pts = [L.topLeftCorner, L.topRightCorner, L.bottomRightCorner, L.bottomLeftCorner];
+                    if (code.data) {
+                        found.push({ text: code.data, points: pts.map(p => ({ x: p.x / s, y: p.y / s })) });
+                    }
+                    // 把已识别的码涂掉，继续找下一个
+                    const m = expandPolygon(pts, 1.25);
+                    ctx.fillStyle = '#fff';
+                    ctx.beginPath();
+                    m.forEach((p, j) => (j ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
+                    ctx.closePath();
+                    ctx.fill();
+                }
+                if (found.length) return dedupe(found);
+            }
+            return [];
+        }
+
+        // ===== 预览图上框出二维码 =====
+        function drawPreview(img, codes, startIndex) {
+            const s = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+            const w = Math.round(img.naturalWidth * s), h = Math.round(img.naturalHeight * s);
+            preview.width = w; preview.height = h;
+            const ctx = preview.getContext('2d');
+            ctx.fillStyle = '#fff';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+
+            const lw = Math.max(2, Math.round(Math.max(w, h) / 250));
+            codes.forEach((c, i) => {
+                const p = c.points.map(q => ({ x: q.x * s, y: q.y * s }));
+                ctx.lineWidth = lw;
+                ctx.strokeStyle = '#4facfe';
+                ctx.fillStyle = 'rgba(79, 172, 254, 0.18)';
+                ctx.beginPath();
+                p.forEach((q, j) => (j ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y)));
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                const r = Math.max(12, lw * 5);
+                ctx.beginPath();
+                ctx.arc(p[0].x, p[0].y, r, 0, Math.PI * 2);
+                ctx.fillStyle = '#4facfe';
+                ctx.fill();
+                ctx.fillStyle = '#fff';
+                ctx.font = 'bold ' + Math.round(r * 1.2) + 'px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(String(startIndex + i + 1), p[0].x, p[0].y);
+            });
+
+            preview.hidden = false;
+            dropHint.hidden = true;
+            dropZone.classList.add('has-image');
+        }
+
+        // ===== 结果分类与展示 =====
+        function classify(raw) {
+            const t = raw.trim();
+            let url = null, type = '文本', extra = '';
+            if (/^https?:\/\//i.test(t)) { type = '网址'; url = t; }
+            else if (/^www\./i.test(t)) { type = '网址'; url = 'https://' + t; }
+            else if (/^mailto:/i.test(t)) { type = '邮箱'; url = t; }
+            else if (/^tel:/i.test(t)) { type = '电话'; }
+            else if (/^BEGIN:VCARD/i.test(t)) { type = '名片'; }
+            else if (/^WIFI:/i.test(t)) {
+                type = 'Wi-Fi';
+                const ssid = (t.match(/S:((?:\\;|[^;])*)/) || [])[1];
+                const pwd = (t.match(/P:((?:\\;|[^;])*)/) || [])[1];
+                if (ssid) extra = '网络：' + ssid + (pwd ? '　密码：' + pwd : '');
+            }
+            if (url && type === '网址') {
+                try { extra = '将打开：' + new URL(url).host; } catch (e) { url = null; }
+            }
+            return { type, url, extra };
+        }
+
+        async function copyText(text) {
+            try {
+                await navigator.clipboard.writeText(text);
+            } catch (e) {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                ta.remove();
+            }
+            showSuccess('已复制到剪贴板');
+        }
+
+        function renderResults(list) {
+            output.innerHTML = '';
+            if (!list.length) {
+                output.innerHTML =
+                    '<span class="placeholder">没有识别到二维码。<br>' +
+                    '可以试试：截图时把二维码截得大一点、完整一点，避免模糊或被遮挡。</span>';
+                statusText.textContent = '未识别到二维码';
+                return;
+            }
+            statusText.textContent = '识别到 ' + list.length + ' 个二维码';
+
+            list.forEach((c, i) => {
+                const info = classify(c.text);
+                const item = document.createElement('div');
+                item.className = 'qr-item';
+
+                const idx = document.createElement('div');
+                idx.className = 'qr-index';
+                idx.textContent = i + 1;
+
+                const body = document.createElement('div');
+                body.className = 'qr-body';
+                const text = document.createElement('div');
+                text.className = 'qr-text';
+                if (info.url) {
+                    const a = document.createElement('a');
+                    a.href = info.url;
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                    a.textContent = c.text;
+                    text.appendChild(a);
+                } else {
+                    text.textContent = c.text;
+                }
+                const meta = document.createElement('div');
+                meta.className = 'qr-meta';
+                meta.textContent = [info.type, info.extra, c.source].filter(Boolean).join(' · ');
+                body.append(text, meta);
+
+                const actions = document.createElement('div');
+                actions.className = 'qr-actions';
+                if (info.url) {
+                    const openBtn = document.createElement('button');
+                    openBtn.className = 'btn-open';
+                    openBtn.textContent = '打开';
+                    openBtn.onclick = () => window.open(info.url, '_blank', 'noopener,noreferrer');
+                    actions.appendChild(openBtn);
+                }
+                const copyBtn = document.createElement('button');
+                copyBtn.className = 'btn-copy';
+                copyBtn.textContent = '复制';
+                copyBtn.onclick = () => copyText(c.text);
+                actions.appendChild(copyBtn);
+
+                item.append(idx, body, actions);
+                output.appendChild(item);
+            });
+        }
+
+        // ===== 主流程 =====
+        let busy = false;
+        async function handleFiles(fileList) {
+            if (busy) return;
+            const files = [...fileList].filter(f => f && f.type && f.type.startsWith('image/'));
+            if (!files.length) {
+                showError('没有找到图片。如果是网页上的图，请先截图再粘贴或拖入');
+                return;
+            }
+            busy = true;
+            hideError(); hideSuccess();
+            showLoading(files.length > 1 ? '正在识别 ' + files.length + ' 张图片...' : '正在识别二维码...');
+            statusText.textContent = '识别中...';
+
+            const all = [];
+            try {
+                for (let i = 0; i < files.length; i++) {
+                    const f = files[i];
+                    if (files.length > 1) loadingText.textContent = '正在识别第 ' + (i + 1) + ' / ' + files.length + ' 张...';
+                    const { img, url } = await loadImage(f);
+                    try {
+                        const codes = await decodeImage(img);
+                        const label = files.length > 1
+                            ? (f.name && !/^image\.(png|jpe?g)$/i.test(f.name) ? '来自 ' + f.name : '第 ' + (i + 1) + ' 张图')
+                            : '';
+                        const start = all.length;
+                        codes.forEach(c => all.push({ ...c, source: label }));
+                        if (i === files.length - 1) drawPreview(img, codes, start);
+                    } finally {
+                        URL.revokeObjectURL(url);
+                    }
+                }
+                renderResults(all);
+                if (all.length === 1 && classify(all[0].text).url) showSuccess('识别成功，确认网址无误后再点击“打开”');
+            } catch (e) {
+                console.error(e);
+                showError(e.message || '识别失败，请重试');
+                statusText.textContent = '识别失败';
+            } finally {
+                hideLoading();
+                busy = false;
+            }
+        }
+
+        async function readClipboard() {
+            if (!navigator.clipboard || !navigator.clipboard.read) {
+                showError('当前浏览器不支持一键读取，请直接按 Ctrl+V 粘贴');
+                return;
+            }
+            try {
+                const items = await navigator.clipboard.read();
+                const files = [];
+                for (const it of items) {
+                    const type = it.types.find(t => t.startsWith('image/'));
+                    if (type) {
+                        const blob = await it.getType(type);
+                        files.push(new File([blob], 'image.png', { type }));
+                    }
+                }
+                if (files.length) handleFiles(files);
+                else showError('剪贴板里没有图片，请先截图');
+            } catch (e) {
+                showError('浏览器没有允许读取剪贴板，请直接按 Ctrl+V 粘贴');
+            }
+        }
+
+        function clearAll() {
+            preview.hidden = true;
+            dropHint.hidden = false;
+            dropZone.classList.remove('has-image');
+            output.innerHTML = '<span class="placeholder">识别结果将显示在这里...</span>';
+            statusText.textContent = '等待图片...';
+            fileInput.value = '';
+            hideError(); hideSuccess();
+        }
+
+        // ===== UI 控制（与 AI文字处理 一致）=====
+        function showLoading(message) {
+            loadingText.textContent = message || '正在识别，请稍候...';
+            loading.style.display = 'block';
+        }
+        function hideLoading() { loading.style.display = 'none'; }
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.style.display = 'block';
+        }
+        function hideError() { errorMessage.style.display = 'none'; }
+        let successTimer;
+        function showSuccess(message) {
+            successMessage.textContent = message;
+            successMessage.style.display = 'block';
+            clearTimeout(successTimer);
+            successTimer = setTimeout(hideSuccess, 3000);
+        }
+        function hideSuccess() { successMessage.style.display = 'none'; }
+
+        // ===== 事件 =====
+        dropZone.addEventListener('click', () => fileInput.click());
+        dropZone.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); }
+        });
+        $('choose-btn').addEventListener('click', () => fileInput.click());
+        $('clipboard-btn').addEventListener('click', readClipboard);
+        $('qr-clear-btn').addEventListener('click', clearAll);
+        fileInput.addEventListener('change', () => {
+            if (fileInput.files.length) handleFiles(fileInput.files);
+            fileInput.value = '';
+        });
+
+        // 整个页面都可以粘贴
+        document.addEventListener('paste', e => {
+            const items = [...((e.clipboardData && e.clipboardData.items) || [])];
+            const files = items
+                .filter(it => it.kind === 'file' && it.type.startsWith('image/'))
+                .map(it => it.getAsFile())
+                .filter(Boolean);
+            if (files.length) { e.preventDefault(); handleFiles(files); }
+        });
+
+        // 整个页面都可以拖入，避免拖偏了浏览器直接打开图片
+        ['dragenter', 'dragover'].forEach(ev => document.addEventListener(ev, e => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        }));
+        document.addEventListener('dragleave', e => {
+            if (!e.relatedTarget) dropZone.classList.remove('dragover');
+        });
+        document.addEventListener('drop', e => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+            const files = e.dataTransfer && e.dataTransfer.files;
+            if (files && files.length) handleFiles(files);
+            else showError('没有拿到图片文件。如果是网页上的图，请先截图再粘贴');
+        });
+
+        // 预先加载解码库
+        window.addEventListener('load', () => { ensureLib().catch(() => {}); });
+    </script>
+</body>
+</html>
