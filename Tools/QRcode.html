@@ -5,63 +5,39 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>二维码识别</title>
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
-    <link rel="stylesheet" href="../style sheet.css">
+    <link rel="stylesheet" href="../inner-pages.css">
     <style>
-        *, *::before, *::after {
-            box-sizing: border-box;
-            user-select: text;
-        }
-        [hidden] { display: none !important; }
-
-        /* 拖拽区 —— 与 AI文字处理 的输入框同尺寸同风格 */
         .drop-zone {
-            width: 100%;
-            height: 250px;
-            padding: 8px;
-            border: 2px dashed #e1e5e9;
-            border-radius: 10px;
-            background: #f9f9f9;
             display: flex;
             align-items: center;
             justify-content: center;
-            cursor: pointer;
+            width: 100%;
+            height: 280px;
+            padding: 8px;
             overflow: hidden;
-            transition: all 0.3s ease;
+            background: #fdfbf8;
+            border: 2px dashed #d9c9b6;
+            border-radius: 12px;
             outline: none;
+            cursor: pointer;
+            transition: background .2s, border-color .2s;
         }
-        .drop-zone:hover,
-        .drop-zone:focus {
-            border-color: #4facfe;
-            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
-        }
+        .drop-zone:hover, .drop-zone:focus-visible { border-color: var(--accent); }
         .drop-zone.dragover {
-            border-color: #4facfe;
+            border-color: var(--accent);
             border-style: solid;
-            background: #f0f7ff;
-            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.2);
+            background: var(--tint);
         }
-        .drop-zone.has-image {
-            border-style: solid;
-            background: white;
-        }
+        .drop-zone.has-image { border-style: solid; background: #fff; }
         .drop-hint {
             text-align: center;
-            color: #6c757d;
-            user-select: none;
+            font-size: 15px;
+            color: var(--muted);
             pointer-events: none;
         }
-        .drop-hint .drop-icon {
-            font-size: 42px;
-            margin-bottom: 6px;
-        }
-        .drop-hint p {
-            margin: 6px 0;
-            font-size: 15px;
-        }
-        .drop-hint strong {
-            color: #333;
-            font-size: 18px;
-        }
+        .drop-hint, .drop-hint * { -webkit-user-select: none; user-select: none; }
+        .drop-hint .drop-icon { font-size: 38px; line-height: 1.4; }
+        .drop-hint strong { font-size: 18px; color: var(--ink); }
         #preview {
             display: block;
             max-width: 100%;
@@ -71,18 +47,16 @@
         }
 
         /* 识别结果 */
-        .output-display .placeholder {
-            color: #6c757d;
-        }
+        .output-display .placeholder { color: var(--muted); }
         .qr-item {
             display: flex;
             align-items: flex-start;
             gap: 10px;
-            padding: 10px;
+            padding: 12px;
             margin-bottom: 8px;
-            background: white;
-            border: 1px solid #e1e5e9;
-            border-radius: 8px;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 10px;
         }
         .qr-index {
             flex: none;
@@ -90,103 +64,51 @@
             height: 26px;
             line-height: 26px;
             text-align: center;
-            border-radius: 50%;
-            background: #4facfe;
-            color: white;
             font-size: 14px;
             font-weight: 600;
+            color: #fff;
+            background: #b5622c;
+            border-radius: 50%;
         }
-        .qr-body {
-            flex: 1;
-            min-width: 0;
-        }
-        .qr-text {
-            word-break: break-all;
-            font-size: 15px;
-            line-height: 1.5;
-            color: #333;
-        }
-        .qr-text a {
-            color: #1a73e8;
-            text-decoration: underline;
-        }
-        .qr-meta {
-            margin-top: 4px;
-            font-size: 12px;
-            color: #6c757d;
-        }
-        .qr-actions {
-            flex: none;
-            display: flex;
-            gap: 6px;
-        }
+        .qr-body { flex: 1; min-width: 0; }
+        .qr-text { word-break: break-all; font-size: 15px; line-height: 1.6; }
+        .qr-text a { color: #94501f; text-decoration: underline; }
+        .qr-meta { margin-top: 4px; font-size: 13px; color: var(--muted); }
+        .qr-actions { flex: none; display: flex; gap: 6px; }
         .qr-actions button {
-            padding: 6px 10px;
-            font-size: 13px;
-            border-radius: 6px;
+            padding: 4px 12px;
+            font: inherit;
+            font-size: 14px;
+            color: var(--accent);
+            background: #fff;
+            border: 1px solid #d9c9b6;
+            border-radius: 8px;
+            cursor: pointer;
         }
-        .btn-open {
-            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-            color: white;
-        }
-        .btn-copy {
-            background: #f8f9fa;
-            color: #6c757d;
-            border: 1px solid #dee2e6 !important;
-        }
-        .btn-open:hover { box-shadow: 0 3px 10px rgba(79, 172, 254, 0.4); }
-        .btn-copy:hover { background: #e9ecef; }
-
-        /* 主按钮：沿用 AI文字处理 的配色 */
-        #choose-btn {
-            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-            color: white;
-            flex: 1;
-        }
-        #choose-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(79, 172, 254, 0.4);
-        }
-        #clipboard-btn {
-            background: linear-gradient(135deg, #a8e6cf 0%, #56ab91 100%);
-            color: white;
-            flex: 1;
-        }
-        #clipboard-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(88, 171, 145, 0.4);
-        }
-        #qr-clear-btn {
-            background: #f8f9fa;
-            color: #6c757d;
-            border: 1px solid #dee2e6;
-            flex: 1;
-        }
-        #qr-clear-btn:hover { background: #e9ecef; }
+        .qr-actions .btn-open { color: #fff; background: var(--accent); border-color: var(--accent); }
 
         @media (max-width: 850px) {
-            .drop-zone { height: 180px; }
+            .drop-zone { height: 200px; }
             .qr-actions { flex-direction: column; }
-            .qr-actions button { width: auto; padding: 8px 10px; font-size: 13px; }
         }
     </style>
 </head>
-<body>
-    <a href="../index.html" class="">
-        <div class="logo">
-            <img src="../Icon/Logo2.jpg" width="60px" alt="玟喆生物">
-            <ul>
-                <li>WZ</li>
-                <li>Biotech</li>
-            </ul>
-        </div>
-    </a>
-    <div class="title">
-        二维码识别
-        <a href="./Tools catalogue.html"><img src="../Icon/Experiment.jpg" height="78px" alt="返回工具目录"></a>
-    </div>
+<body class="tool-page">
+    <header class="site-header">
+        <a href="../index.html" class="brand">
+            <img src="../Icon/Logo1.jpg" alt="玟喆生物">
+            <span>WZ<br>Biotech</span>
+        </a>
+        <a href="./Tools catalogue.html" class="back">← 返回工具目录</a>
+    </header>
 
-    <div class="container">
+    <main class="page">
+        <div class="page-title">
+            <h1>二维码识别</h1>
+            <p class="en">QR Code Reader</p>
+        </div>
+
+        <div class="sheet tool">
         <div class="main-content">
             <div class="input-section">
                 <h2>放入截图</h2>
@@ -206,9 +128,9 @@
                 </div>
                 <div class="controls">
                     <div class="button-group">
-                        <button id="choose-btn">选择图片</button>
-                        <button id="clipboard-btn">读取剪贴板</button>
-                        <button id="qr-clear-btn">清空</button>
+                        <button id="choose-btn" class="btn primary">选择图片</button>
+                        <button id="clipboard-btn" class="btn">读取剪贴板</button>
+                        <button id="qr-clear-btn" class="btn">清空</button>
                     </div>
                 </div>
                 <div class="shortcut-hint">提示: 截图后直接按 <span class="paste-key">Ctrl+V</span> 即可识别，无需保存图片</div>
@@ -233,14 +155,15 @@
 
         <div id="error-message" class="error"></div>
         <div id="success-message" class="success"></div>
+        </div>
+    </main>
 
-        <footer>
-            解码基于开源库 jsQR (Apache-2.0) | 识别结果请自行确认后再打开<br>
-            如有疑问请发送邮件至<a href="mailto:service@wzbiotech.cn">service@wzbiotech.cn</a><br>
-            &copy;上海玟喆生物科技有限公司 <br>
-            地址：上海市青浦区公园路348号7层
-        </footer>
-    </div>
+    <footer class="site-footer">
+        解码基于开源库 jsQR (Apache-2.0) | 识别结果请自行确认后再打开<br>
+        如有疑问请发送邮件至<a href="mailto:service@wzbiotech.cn">service@wzbiotech.cn</a><br>
+        &copy;上海玟喆生物科技有限公司<br>
+        地址：上海市青浦区公园路348号7层
+    </footer>
 
     <script>
         // ===== 解码库加载：先找本地 jsQR.js，再依次尝试国内镜像和国际 CDN =====
@@ -392,8 +315,8 @@
             codes.forEach((c, i) => {
                 const p = c.points.map(q => ({ x: q.x * s, y: q.y * s }));
                 ctx.lineWidth = lw;
-                ctx.strokeStyle = '#4facfe';
-                ctx.fillStyle = 'rgba(79, 172, 254, 0.18)';
+                ctx.strokeStyle = '#b5622c';
+                ctx.fillStyle = 'rgba(181, 98, 44, 0.18)';
                 ctx.beginPath();
                 p.forEach((q, j) => (j ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y)));
                 ctx.closePath();
@@ -403,7 +326,7 @@
                 const r = Math.max(12, lw * 5);
                 ctx.beginPath();
                 ctx.arc(p[0].x, p[0].y, r, 0, Math.PI * 2);
-                ctx.fillStyle = '#4facfe';
+                ctx.fillStyle = '#b5622c';
                 ctx.fill();
                 ctx.fillStyle = '#fff';
                 ctx.font = 'bold ' + Math.round(r * 1.2) + 'px sans-serif';

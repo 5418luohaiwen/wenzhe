@@ -24,6 +24,10 @@ html, body{
     align-items: center;
     z-index: 9999;
     transition: opacity 0.5s ease;
+    animation: overlay-timeout 0.5s ease 10.5s forwards; /* 保险：脚本没有运行时也会自动消失 */
+}
+@keyframes overlay-timeout {
+    to { opacity: 0; visibility: hidden; }
 }
 
 .loading-container {
@@ -502,9 +506,9 @@ button {
 }
 
 .spinner {
-    border: 4px solid rgba(79, 172, 254, 0.3);
+    border: 4px solid rgba(139, 115, 85, 0.2);
     border-radius: 50%;
-    border-top: 4px solid #4facfe;
+    border-top: 4px solid #8b7355;
     width: 40px;
     height: 40px;
     animation: spin 1s linear infinite;

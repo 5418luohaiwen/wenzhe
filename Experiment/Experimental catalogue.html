@@ -1,99 +1,144 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>实验目录</title>
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
-    <link rel="stylesheet" href="../style sheet.css">
+    <link rel="stylesheet" href="../inner-pages.css">
 </head>
 <body>
-    <a href="../index.html" class="">
-        <div class="logo">
-            <img src="../Icon/Logo2.jpg" width="60px" alt="玟喆生物">
-            <ul>
-                <li>WZ</li>
-                <li>Biotech</li>
-            </ul>
+    <header class="site-header">
+        <a href="../index.html" class="brand">
+            <img src="../Icon/Logo1.jpg" alt="玟喆生物">
+            <span>WZ<br>Biotech</span>
+        </a>
+        <a href="../index.html" class="back">← 返回主页</a>
+    </header>
+
+    <main class="page">
+        <div class="page-title">
+            <h1>实验目录</h1>
+            <p class="en">Experiment</p>
         </div>
-    </a>
-    <h1 class="central">
-         实验目录
-    </h1>
-    <div id="catalogue">
-        <h3>第一部分 <em>化学</em></h3>
-        <hr>
-            <p>
-                <a href="./Chemical experiment/Potassium nitrate recrystallization.html">
-                    <span class="Chinese">1.硝酸钾重结晶</span> 
-                    Potassium Nitrate Recrystallization
-                </a>
-            </p>
-            <p>
-                <a href="./Chemical experiment/The Luminol reaction.html">
-                    <span class="Chinese">2.鲁米诺反应</span> 
-                    Luminol Chemiluminescence
-                </a>
-            </p>
-            <p>
-                <a href="./Chemical experiment/Silver mirror reaction.html">
-                    <span class="Chinese">3.银镜反应</span>
-                    Mirror Reaction
-                </a>
-            </p>
-            <p>
-                <a href="./Chemical experiment/Sponification.html">
-                    <span class="Chinese">4.皂化反应</span>
-                    Saponification Reaction
-                </a>
-            </p>
-            <p>
-                <a href="./Chemical experiment/Fenton reaction.html">
-                    <span class="Chinese">5.芬顿反应</span>
-                    Fenton Reaction
-                </a>
-            </p>
-        <h3>第二部分 <em>生物</em></h3> 
-        <hr>
-            <p>
-                <a href="./Biological experiment/Reducing sugar detection.html">
-                    <span class="Chinese">1.还原糖检测</span>
-                    Fehling's Solution
-                </a>
-            </p>
-            <p>
-                <a href="./Biological experiment/Biuret reaction.html">
-                    <span class="Chinese">2.双缩脲反应</span>
-                    Biuret Reaction
-                </a>
-            </p>
-        <h3>第三部分 <em>附录</em></h3>
-        <hr>
-            <p>
-                <a href="../ErrorPage.html">
-                    <span class="Chinese">1.移液枪使用方法</span>
-                    Pipette Technique
-                </a>
-            </p>
-            <p>
-                <a href="../ErrorPage.html">
-                    <span class="Chinese">2.PH检测试剂</span>
-                    PH Measurement
-                </a>
-            </p>
-            <P>
-                <a href="../ErrorPage.html">
-                    <span class="Chinese">3.亚铁离子检测</span>
-                    Ferrous Ion Detection
-                </a>
-            </P>
-    </div>
-    <footer>
-        <span style="color: brown;">说明：内容仅供参考，请自行确认其准确性和可靠性。</span> <br>
-        如有疑问请发送邮件至<a href="mailto:service@wzbiotech.cn">service@wzbiotech.cn</a> <br>
-        &copy;上海玟喆生物科技有限公司 <br>
+
+        <section class="group">
+            <h2>化学<span class="en">Chemistry</span></h2>
+            <ul class="cards">
+                <li>
+                    <a class="card" href="./Chemical experiment/Potassium nitrate recrystallization.html">
+                        <img class="card-cover" src="./Chemical experiment/Chemical image/potassium nitrate3.jpg" alt="重结晶后的硝酸钾晶体">
+                        <div class="card-text">
+                            <h3>硝酸钾重结晶</h3>
+                            <p class="en">Potassium Nitrate Recrystallization</p>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a class="card" href="./Chemical experiment/The Luminol reaction.html">
+                        <img class="card-cover" src="./Chemical experiment/Chemical image/Luminol glow.jpg" alt="烧杯中鲁米诺发出蓝光">
+                        <div class="card-text">
+                            <h3>鲁米诺反应</h3>
+                            <p class="en">Luminol Chemiluminescence</p>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a class="card" href="./Chemical experiment/Silver mirror reaction.html">
+                        <img class="card-cover" src="./Chemical experiment/Chemical image/silver mirror.jpg" alt="银镜附着的玻璃瓶">
+                        <div class="card-text">
+                            <h3>银镜反应</h3>
+                            <p class="en">Mirror Reaction</p>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a class="card" href="./Chemical experiment/Sponification.html">
+                        <img class="card-cover" style="object-position: center top;" src="./Chemical experiment/Chemical image/rice oil soap .jpg" alt="稻米油皂化后的肥皂">
+                        <div class="card-text">
+                            <h3>皂化反应</h3>
+                            <p class="en">Saponification Reaction</p>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a class="card" href="./Chemical experiment/Fenton reaction.html">
+                        <div class="card-cover card-formula" aria-hidden="true">
+                            <span>Fe<sup>2+</sup> + H<sub>2</sub>O<sub>2</sub></span>
+                        </div>
+                        <div class="card-text">
+                            <h3>芬顿反应</h3>
+                            <p class="en">Fenton Reaction</p>
+                        </div>
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+        <section class="group">
+            <h2>生物<span class="en">Biology</span></h2>
+            <ul class="cards">
+                <li>
+                    <a class="card" href="./Biological experiment/Reducing sugar detection.html">
+                        <img class="card-cover" src="./Biological experiment/Biological image/Reducing sugar illustration.svg" alt="还原糖检测的试管显色示意图">
+                        <div class="card-text">
+                            <h3>还原糖检测</h3>
+                            <p class="en">Fehling's Solution</p>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a class="card" href="./Biological experiment/Biuret reaction.html">
+                        <img class="card-cover" src="./Biological experiment/Biological image/Biuret illustration.svg" alt="双缩脲反应的试管显色示意图">
+                        <div class="card-text">
+                            <h3>双缩脲反应</h3>
+                            <p class="en">Biuret Reaction</p>
+                        </div>
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+        <!-- 附录内容完成后：把链接从 ErrorPage.html 换成新页面，去掉 class 里的 soon，并删掉"即将上线"那一行 -->
+        <section class="group">
+            <h2>附录<span class="en">Appendix</span></h2>
+            <ul class="cards">
+                <li>
+                    <a class="card soon" href="../ErrorPage.html">
+                        <div class="card-text">
+                            <h3>移液枪使用方法</h3>
+                            <p class="en">Pipette Technique</p>
+                            <span class="soon-tag">即将上线</span>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a class="card soon" href="../ErrorPage.html">
+                        <div class="card-text">
+                            <h3>PH检测试剂</h3>
+                            <p class="en">PH Measurement</p>
+                            <span class="soon-tag">即将上线</span>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a class="card soon" href="../ErrorPage.html">
+                        <div class="card-text">
+                            <h3>亚铁离子检测</h3>
+                            <p class="en">Ferrous Ion Detection</p>
+                            <span class="soon-tag">即将上线</span>
+                        </div>
+                    </a>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        说明：内容仅供参考，请自行确认其准确性和可靠性。<br>
+        如有疑问请发送邮件至<a href="mailto:service@wzbiotech.cn">service@wzbiotech.cn</a><br>
+        &copy;上海玟喆生物科技有限公司<br>
         地址：上海市青浦区公园路348号7层
     </footer>
 </body>
 </html>
-

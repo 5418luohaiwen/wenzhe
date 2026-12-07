@@ -5,30 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI文字处理</title>
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
-    <link rel="stylesheet" href="../style sheet.css">
-    <style>
-        *, *::before, *::after {
-        box-sizing: border-box;
-        user-select: text;
-        }
-    </style>
+    <link rel="stylesheet" href="../inner-pages.css">
 </head>
-<body>
-    <a href="../index.html" class="">
-        <div class="logo">
-            <img src="../Icon/Logo2.jpg" width="60px" alt="玟喆生物">
-            <ul>
-                <li>WZ</li>
-                <li>Biotech</li>
-            </ul>
-        </div>
-    </a>
-    <div class="title">
-        AI文字处理
-        <a href="./Tools catalogue.html"><img src="../Icon/Experiment.jpg" height="78px" alt="返回工具目录"></a>
-    </div>
+<body class="tool-page">
+    <header class="site-header">
+        <a href="../index.html" class="brand">
+            <img src="../Icon/Logo1.jpg" alt="玟喆生物">
+            <span>WZ<br>Biotech</span>
+        </a>
+        <a href="./Tools catalogue.html" class="back">← 返回工具目录</a>
+    </header>
 
-    <div class="container">
+    <main class="page">
+        <div class="page-title">
+            <h1>AI文字处理</h1>
+            <p class="en">AI Translation &amp; Paraphrasing</p>
+        </div>
+
+        <div class="sheet tool">
         <div class="main-content">
             <div class="input-section">
                 <h2>输入文本</h2>
@@ -39,9 +33,9 @@
                 </div>
                 <div class="controls">
                     <div class="button-group">
-                        <button id="translate-btn">自动翻译</button>
-                        <button id="paraphrase-btn">学术转述</button>
-                        <button id="clear-btn">清空</button>
+                        <button id="translate-btn" class="btn primary">自动翻译</button>
+                        <button id="paraphrase-btn" class="btn">学术转述</button>
+                        <button id="clear-btn" class="btn">清空</button>
                     </div>
                 </div>
                 <div class="shortcut-hint">提示: 按 Ctrl+Enter 快速翻译，Ctrl+Shift+Enter 快速转述</div>
@@ -66,14 +60,15 @@
 
         <div id="error-message" class="error"></div>
         <div id="success-message" class="success"></div>
+        </div>
+    </main>
 
-        <footer>
-            Powered by DeepSeek | Response is AI-generated, for reference only<br>
-            如有疑问请发送邮件至<a href="mailto:service@wzbiotech.cn">service@wzbiotech.cn</a><br>
-            &copy;上海玟喆生物科技有限公司 <br>
-            地址：上海市青浦区公园路348号7层
-        </footer>
-    </div>
+    <footer class="site-footer">
+        Powered by DeepSeek | Response is AI-generated, for reference only<br>
+        如有疑问请发送邮件至<a href="mailto:service@wzbiotech.cn">service@wzbiotech.cn</a><br>
+        &copy;上海玟喆生物科技有限公司<br>
+        地址：上海市青浦区公园路348号7层
+    </footer>
 
     <script>
         // AI文字处理 - 最终版本（已修复参数传递问题）

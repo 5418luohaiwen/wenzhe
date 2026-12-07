@@ -1,32 +1,50 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>心电图模拟</title>
     <link rel="icon" type="image/x-icon" href="../../favicon.ico">
-    <link rel="stylesheet" href="../../style sheet.css">
+    <link rel="stylesheet" href="../../inner-pages.css">
 </head>
 <body>
-    <a href="../../index.html" class="">
-        <div class="logo">
-            <img src="../../Icon/Logo2.jpg" width="60px" alt="玟喆生物">
-            <ul>
-                <li>WZ</li>
-                <li>Biotech</li>
-            </ul>
+    <header class="site-header">
+        <a href="../../index.html" class="brand">
+            <img src="../../Icon/Logo1.jpg" alt="玟喆生物">
+            <span>WZ<br>Biotech</span>
+        </a>
+        <a href="../Tools catalogue.html" class="back">← 返回工具目录</a>
+    </header>
+
+    <main class="page article">
+        <div class="page-title">
+            <h1>心电图模拟</h1>
+            <p class="en">Electrocardiogram</p>
         </div>
-    </a>
-    <div class="title"> 
-        心电图模拟
-        <a href="../Tools catalogue.html"><img src="../../Icon/Experiment.jpg" height="78px" alt="返回工具目录"></a>
-    </div>
-    <div style="position: absolute; left: 50%; transform: translate(-50%);margin-top: 100px;">
-        <canvas id="ECG" width="910" height="310"; style="border: 5px solid pink;"></canvas>
-        <button onclick="toggleAnimation()" id="pauseBtn">暂停打印</button>
-    </div>
-</body>
-<script defer>
+
+        <div class="sheet tool">
+            <div class="ecg">
+                <canvas id="ECG" width="910" height="310"></canvas>
+            </div>
+            <div class="controls">
+                <button onclick="toggleAnimation()" id="pauseBtn" class="btn">暂停打印</button>
+            </div>
+            <dl class="waves">
+                <div><dt>P波</dt><dd>心房激动</dd></div>
+                <div><dt>QRS波群</dt><dd>心室激动</dd></div>
+                <div><dt>T波</dt><dd>心室复极</dd></div>
+            </dl>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        说明：内容仅供参考，请自行确认其准确性和可靠性。<br>
+        如有疑问请发送邮件至<a href="mailto:service@wzbiotech.cn">service@wzbiotech.cn</a><br>
+        &copy;上海玟喆生物科技有限公司<br>
+        地址：上海市青浦区公园路348号7层
+    </footer>
+
+<script>
     //获取canvas元素
     const canvas_ECG = document.getElementById("ECG");
     const ctx1 = canvas_ECG.getContext("2d")
@@ -94,7 +112,7 @@
             ctx1.moveTo(5, i+5);
             ctx1.lineTo(width-5, i+5);
             ctx1.lineWidth = 1;
-            ctx1.strokeStyle = "rgba(255, 0, 0)";
+            ctx1.strokeStyle = "rgb(248, 224, 218)";
             ctx1.stroke();
         }
 
@@ -104,7 +122,7 @@
             ctx1.moveTo(i+5, 5);                   
             ctx1.lineTo(i+5, height-5);
             ctx1.lineWidth = 1;
-            ctx1.strokeStyle = "rgba(255, 0, 0)";
+            ctx1.strokeStyle = "rgb(248, 224, 218)";
             ctx1.stroke();
         }
 
@@ -113,8 +131,8 @@
             ctx1.beginPath();
             ctx1.moveTo(5, i+5);
             ctx1.lineTo(width-5, i+5);
-            ctx1.lineWidth = 3;
-            ctx1.strokeStyle = "rgba(255, 0, 0)";
+            ctx1.lineWidth = 1.5;
+            ctx1.strokeStyle = "rgb(236, 180, 169)";
             ctx1.stroke();
         }
 
@@ -123,8 +141,8 @@
             ctx1.beginPath();
             ctx1.moveTo(i+5, 5);
             ctx1.lineTo(i+5, height-5);
-            ctx1.lineWidth = 3;
-            ctx1.strokeStyle = "rgba(255, 0, 0)";
+            ctx1.lineWidth = 1.5;
+            ctx1.strokeStyle = "rgb(236, 180, 169)";
             ctx1.stroke();
         }
 
@@ -183,8 +201,8 @@
             }
             ctx1.lineTo(i+300, 0);
         }
-        ctx1.strokeStyle = "black";
-        ctx1.lineWidth = 1.5;
+        ctx1.strokeStyle = "#3b352f";
+        ctx1.lineWidth = 2;
         ctx1.stroke();
     }
    
@@ -233,5 +251,5 @@
              }
         }
 </script>
+</body>
 </html>
-                        

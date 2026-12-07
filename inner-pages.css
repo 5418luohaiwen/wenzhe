@@ -1,0 +1,486 @@
+/* 内页共用样式：目录页、实验页、工具页
+   配色取自主页背景，主页本身仍使用 style sheet.css */
+:root {
+    --ink: #3b352f;        /* 正文 */
+    --muted: #756a5f;      /* 次要文字 */
+    --accent: #8b6f4e;     /* 强调色 */
+    --tint: #f7f0e7;       /* 浅米色底 */
+    --line: #eae1d6;       /* 分隔线 */
+    --shadow: 0 0 0 1px #f1ece5, 0 2px 4px rgba(80, 60, 40, .04), 0 12px 24px rgba(80, 60, 40, .06);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html {
+    -webkit-text-size-adjust: 100%;
+    background: #fbfaf8;
+}
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: var(--ink);
+    font: 16px/1.75 "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    position: relative;
+    -webkit-user-select: none;
+    user-select: none;
+}
+body::before {           /* 主页背景的淡化版，向下渐隐 */
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: max(56vw, 620px);
+    background: url("./Icon/Inner%20background.jpg") center / cover no-repeat;
+    opacity: .6;
+    -webkit-mask-image: linear-gradient(#000 45%, transparent);
+    mask-image: linear-gradient(#000 45%, transparent);
+}
+a { color: inherit; text-decoration: none; }
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+img { display: block; max-width: 100%; height: auto; }
+[hidden] { display: none !important; }
+h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; padding: 0; }
+sub, sup { font-size: .7em; line-height: 0; }
+
+/* ---------- 顶部导航 ---------- */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 24px;
+    background: rgba(255, 255, 255, .72);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(234, 225, 214, .8);
+}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    line-height: 1.25;
+}
+.brand img {
+    width: 44px;
+    height: 44px;
+    mix-blend-mode: multiply;
+}
+.back {
+    padding: 7px 16px;
+    font-size: 15px;
+    color: var(--accent);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    transition: background .2s;
+}
+.back:hover { background: var(--tint); }
+
+/* ---------- 页面主体 ---------- */
+.page {
+    flex: 1;
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 56px 24px 72px;
+}
+h1 {
+    font-size: 38px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 1px;
+}
+.en {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.5;
+}
+.page-title .en { font-size: 18px; }
+
+/* ---------- 目录页：卡片 ---------- */
+.group { margin-top: 48px; }
+.group > h2 {
+    margin-bottom: 18px;
+    font-size: 23px;
+    font-weight: 600;
+}
+.group > h2 .en {
+    margin-left: 8px;
+    font-size: 16px;
+    font-weight: 400;
+}
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    list-style: none;
+}
+.card {
+    display: block;
+    height: 100%;
+    overflow: hidden;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+a.card { transition: transform .25s, box-shadow .25s; }
+a.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 0 1px var(--line), 0 18px 36px rgba(80, 60, 40, .13);
+}
+a.card:focus-visible { border-radius: 16px; }
+.card-cover {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    background: var(--tint);
+}
+.card-formula {          /* 没有照片的实验，用反应式当封面 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    color: #8a4a26;
+    background: linear-gradient(160deg, #faeee0, #ecc9a6);
+}
+.card-art {              /* 工具卡片的图案封面 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    background: linear-gradient(160deg, #fbf6ef, #efe1d0);
+}
+.card-art svg { width: 100%; height: 100%; }
+.card.soon .card-art { opacity: .5; }
+.card-text { padding: 16px 20px 20px; }
+.card-text h3 {
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+.card.soon {
+    background: rgba(255, 255, 255, .6);
+    box-shadow: none;
+    border: 1px dashed #d9cdbf;
+}
+.card.soon h3 { color: var(--muted); }
+.soon-tag {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 1px 10px;
+    font-size: 13px;
+    color: var(--accent);
+    background: var(--tint);
+    border-radius: 999px;
+}
+
+/* ---------- 实验页 ---------- */
+.article { max-width: 960px; }
+.intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: center;
+}
+.intro-text > p { margin-top: 20px; }
+.photo img {
+    width: 100%;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+.photo figcaption {
+    margin-top: 10px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--muted);
+}
+.result-photo { max-width: 560px; margin: 28px auto 0; }
+.intro.solo { grid-template-columns: minmax(0, 1fr); }
+.zoom {                  /* 点击放大的照片 */
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+}
+.zoom.open { cursor: zoom-out; }
+.zoom.open img {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    width: 100%;
+    height: 100%;
+    padding: 24px;
+    object-fit: contain;
+    background: rgba(40, 33, 27, .88);
+    border-radius: 0;
+}
+.video {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    background: #1c1a1a;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+.video video { display: block; width: 100%; height: 100%; }
+.video-cover {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 68px;
+    height: 68px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .9);
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+}
+.video-cover::before {
+    content: "";
+    position: absolute;
+    left: 27px;
+    top: 22px;
+    border: solid transparent;
+    border-width: 12px 0 12px 19px;
+    border-left-color: var(--accent);
+}
+.sheet {
+    margin-top: 40px;
+    padding: 44px 56px 52px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+.sheet section + section { margin-top: 40px; }
+.sheet h2 {
+    margin-bottom: 16px;
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+.equation {
+    padding: 20px 24px;
+    text-align: center;
+    font-size: 18px;
+    line-height: 2;
+    background: var(--tint);
+    border-radius: 12px;
+}
+.equation span { white-space: nowrap; }   /* 换行时不拆开单个分子式 */
+.equation img { margin: 0 auto; mix-blend-mode: multiply; }
+.equation figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.equation-list { text-align: left; }
+.equation-list > div { display: flex; gap: 24px; }
+.equation-list dt { flex: none; font-size: 15px; color: var(--muted); }
+table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+th, td {
+    padding: 12px 14px;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+    border-bottom: 1px solid var(--line);
+}
+th { font-weight: 600; background: var(--tint); }
+.chemical-formula { white-space: nowrap; }
+.reagents {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
+}
+.reagents li {
+    padding: 4px 16px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+}
+.steps {
+    list-style: none;
+    counter-reset: step;
+}
+.steps li {
+    position: relative;
+    padding: 0 0 18px 48px;
+    counter-increment: step;
+}
+.steps li:last-child { padding-bottom: 0; }
+.steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 28px;
+    height: 28px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 28px;
+    color: var(--accent);
+    background: var(--tint);
+    border-radius: 50%;
+}
+.steps li:not(:last-child)::after {     /* 步骤之间的连线 */
+    content: "";
+    position: absolute;
+    left: 13.5px;
+    top: 32px;
+    bottom: 4px;
+    width: 1px;
+    background: var(--line);
+}
+
+.groups { counter-reset: step; }
+.groups li::before { content: counter(step, upper-alpha); }   /* 分组用 A、B、C… 对应照片上的标记 */
+.groups li::after { display: none; }
+
+/* ---------- 工具页 ---------- */
+.tool-page, .tool-page * { -webkit-user-select: text; user-select: text; }
+.sheet.tool { margin-top: 32px; padding: 36px 40px 40px; }
+.main-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+}
+.input-section, .output-section { min-width: 0; }
+.tool-page textarea, .output-display {
+    display: block;
+    width: 100%;
+    height: 280px;
+    padding: 14px 16px;
+    font: inherit;
+    color: inherit;
+    background: #fdfbf8;
+    border: 1px solid #ddd1c3;
+    border-radius: 12px;
+}
+.tool-page textarea { resize: vertical; }
+.tool-page textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(139, 111, 78, .15);
+}
+.output-display { overflow-y: auto; overflow-wrap: anywhere; }
+.language-info {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    padding: 6px 14px;
+    font-size: 14px;
+    color: var(--muted);
+    background: var(--tint);
+    border-radius: 8px;
+}
+.controls { margin-top: 20px; }
+.button-group { display: flex; gap: 10px; }
+.btn {
+    padding: 10px 18px;
+    font: inherit;
+    font-weight: 600;
+    color: var(--accent);
+    background: #fff;
+    border: 1px solid #d9c9b6;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background .2s;
+}
+.button-group .btn { flex: 1; padding: 10px 8px; }
+.btn:hover { background: var(--tint); }
+.btn.primary { color: #fff; background: var(--accent); border-color: var(--accent); }
+.btn.primary:hover { background: #745b3e; }
+.btn:disabled { opacity: .5; cursor: default; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.shortcut-hint { margin-top: 12px; font-size: 14px; color: var(--muted); }
+.loading { display: none; margin-top: 24px; text-align: center; color: var(--muted); }
+.spinner {
+    width: 36px;
+    height: 36px;
+    margin: 0 auto 8px;
+    border: 3px solid var(--line);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.error, .success {
+    display: none;
+    margin-top: 20px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+.error { color: #a83a2a; background: #fcefec; }
+.success { color: #3f6b46; background: #eff6ef; }
+
+/* ---------- 心电图 ---------- */
+.ecg { overflow: hidden; border-radius: 10px; }
+.ecg canvas { display: block; width: 100%; min-width: 640px; }
+.waves {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 28px;
+}
+.waves dt { font-weight: 600; }
+.waves dd { color: var(--muted); }
+
+/* ---------- 提示页 ---------- */
+.notice { margin: auto; padding: 48px 24px; text-align: center; }
+.notice p { margin-top: 12px; }
+
+/* ---------- 页脚 ---------- */
+.site-footer {
+    padding: 28px 24px 32px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+}
+.site-footer a:hover { color: var(--ink); }
+
+/* ---------- 平板 / 手机 ---------- */
+@media (max-width: 850px) {
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .intro { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .sheet, .sheet.tool { padding: 32px 28px 36px; }
+    .main-content { grid-template-columns: minmax(0, 1fr); }
+    .tool-page textarea, .output-display { height: 200px; }
+    .shortcut-hint { display: none; }
+}
+@media (max-width: 520px) {
+    .site-header { padding: 8px 16px; }
+    .page { padding: 32px 16px 48px; }
+    h1 { font-size: 30px; }
+    .group { margin-top: 36px; }
+    .cards { gap: 12px; }
+    .card-text { padding: 12px 14px 14px; }
+    .card-text h3 { font-size: 16px; }
+    .card-text .en { font-size: 13px; }
+    .card-formula { font-size: 18px; }
+    .sheet, .sheet.tool { margin-top: 28px; padding: 26px 20px 30px; }
+    .equation-list > div { display: block; }
+    .equation-list dt { line-height: 1.5; }
+    .equation-list > div + div { margin-top: 8px; }
+    th, td { padding: 10px 8px; font-size: 14px; }
+    .waves { gap: 10px; font-size: 15px; }
+    .equation { padding: 14px 12px; font-size: 16px; }
+    .steps li { padding-left: 42px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    a.card { transition: none; }
+    a.card:hover { transform: none; }
+}

@@ -1,16 +1,25 @@
+//读写sessionStorage：部分环境（预览窗口、禁用Cookie的浏览器）不允许使用，此时忽略，避免脚本中断
+function readSession(key) {
+    try { return sessionStorage.getItem(key); } catch (e) { return null; }
+}
+function writeSession(key, value) {
+    try { sessionStorage.setItem(key, value); } catch (e) { /* 不能存就不存 */ }
+}
+
 //首次加载动画 
 document.addEventListener('DOMContentLoaded', function() {
     const loadingOverlay = document.getElementById('loading-overlay');
     const progressBar = document.getElementById('progress-bar');
     const loadingText = document.getElementById('loading-text');
     // 检查是否是首次访问
-    if (!sessionStorage.getItem('pageLoaded')) {
+    if (!readSession('pageLoaded')) {
         // 首次访问 - 显示加载动画
         let pageFullyLoaded = false;
         const startTime = Date.now();
         const maxDuration = 10000; // 10秒最大持续时间
         // 更新进度条和文本
         function updateProgress() {
+            if (pageFullyLoaded) return; // 已完成，不再改动进度条
             const elapsed = Date.now() - startTime;
             const progressPercent = Math.min(95, (elapsed / maxDuration) * 100);
             progressBar.style.width = progressPercent + '%';
@@ -35,9 +44,6 @@ document.addEventListener('DOMContentLoaded', function() {
             // 如果页面还未加载完成，继续更新进度
             if (!pageFullyLoaded && elapsed < maxDuration) {
                 requestAnimationFrame(updateProgress);
-            } else if (pageFullyLoaded) {
-                // 页面加载完成，立即完成进度条
-                completeLoading();
             }
         }
         // 完成加载并隐藏界面
@@ -50,15 +56,15 @@ document.addEventListener('DOMContentLoaded', function() {
                 setTimeout(function() {
                     loadingOverlay.style.display = 'none';
                     // 标记页面已加载
-                    sessionStorage.setItem('pageLoaded', 'true');
+                    writeSession('pageLoaded', 'true');
                 }, 500);
             }, 500);
         }
         // 监听页面完全加载
         window.addEventListener('load', function() {
-            pageFullyLoaded = true;
-            // 如果进度条已经完成，直接隐藏
-            if (Date.now() - startTime >= maxDuration) {
+            // 超过10秒时已由下面的安全机制关闭，不再重复
+            if (!pageFullyLoaded) {
+                pageFullyLoaded = true;
                 completeLoading();
             }
         });
@@ -97,7 +103,7 @@ setInterval(updateTime, 1000);
 //网页天气显示
 var liveweather = document.querySelector('#weatherElement');
 window.onload = function (){
-    var weather = sessionStorage.getItem('weather');
+    var weather = readSession('weather');
     if(weather){
         updateWeatherUI(JSON.parse(weather).lives[0]);
     }
@@ -109,7 +115,7 @@ window.onload = function (){
             if (ajax.readyState == 4){
                 if (ajax.status == 200){
                     weather = ajax.responseText;
-                    sessionStorage.setItem('weather', weather);
+                    writeSession('weather', weather);
                     updateWeatherUI(JSON.parse(weather).lives[0]);
                 }
                 else{

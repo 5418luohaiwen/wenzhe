@@ -1,45 +1,92 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tools</title>
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
-    <link rel="stylesheet" href="../style sheet.css">
+    <link rel="stylesheet" href="../inner-pages.css">
 </head>
 <body>
-    <a href="../index.html" class="">
-        <div class="logo">
-            <img src="../Icon/Logo2.jpg" width="60px" alt="玟喆生物">
-            <ul>
-                <li>WZ</li>
-                <li>Biotech</li>
-            </ul>
+    <header class="site-header">
+        <a href="../index.html" class="brand">
+            <img src="../Icon/Logo1.jpg" alt="玟喆生物">
+            <span>WZ<br>Biotech</span>
+        </a>
+        <a href="../index.html" class="back">← 返回主页</a>
+    </header>
+
+    <main class="page">
+        <div class="page-title">
+            <h1>工具目录</h1>
+            <p class="en">Tools</p>
         </div>
-    </a>
-    <h1 class="central">
-         工具目录
-    </h1>
-    <div id="catalogue">
-        <h3>第一部分 <em>生理</em></h3>
-        <hr>
-            <p><a href="./Physiology/Heart.html">1.心电图分析</a></p>
-            <p><a href="">2.心音分析</a></p>
-            <p><a href="">3.血压检测原理</a></p>
-        <h3>第二部分 <em>细胞</em></h3> 
-        <hr>
-         <p><a href="">1.凋亡</a></p>
-         <p><a href="">2.焦亡</a></p>
-         <p><a href="">3.自噬</a></p>
-        <h3>第三部分 <em>工具</em></h3>
-        <hr>
-            <p><a href="./Translator.html">1.AI文字处理</a></p>
-            <p><a href="./QRcode.html">2.二维码识别</a></p>
-    </div>
-    <footer>
-        <span style="color: brown;">说明：内容仅供参考，请自行确认其准确性和可靠性。</span> <br>
-        如有疑问请发送邮件至<a href="mailto:1065198748@qq.com">1065198748@qq.com</a> <br>
-        &copy;上海玟喆生物科技有限公司 <br>
+
+        <!-- 内容完成后：把链接从 ErrorPage.html 换成新页面，去掉 class 里的 soon，并删掉"即将上线"那一行 -->
+        <section class="group">
+            <h2>生理<span class="en">Physiology</span></h2>
+            <ul class="cards">
+                <li>
+                    <a class="card" href="./Physiology/Heart.html">
+                        <div class="card-cover card-art" aria-hidden="true"><svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><defs><pattern id="g" width="15" height="15" patternUnits="userSpaceOnUse"><path d="M15 0H0V15" fill="none" stroke="#eccfc2" stroke-width=".8"/></pattern></defs><rect width="300" height="200" fill="url(#g)" stroke="none"/><path stroke="#a3472f" d="M0 120h30q10 -18 20 0h8l5 10 9 -82 10 98 6 -26h12q14 -30 28 0h22q10 -18 20 0h8l5 10 9 -82 10 98 6 -26h12q14 -30 28 0h22q10 -18 20 0h8l5 10 9 -82 10 98 6 -26h12q14 -30 28 0h22"/></svg></div>
+                        <div class="card-text">
+                            <h3>心电图分析</h3>
+                            <p class="en">Electrocardiogram</p>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a class="card soon" href="../ErrorPage.html">
+                        <div class="card-cover card-art" aria-hidden="true"><svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M42 96V104M48 96V104M54 96V104M60 95V105M66 92V108M72 86V114M78 77V123M84 65V135M90 54V146M96 50V150M102 54V146M108 65V135M114 77V123M120 86V114M126 92V108M132 95V105M138 96V104M144 96V104M150 96V104M156 95V105M162 93V107M168 88V112M174 79V121M180 70V130M186 66V134M192 70V130M198 79V121M204 88V112M210 93V107M216 95V105M222 96V104M228 96V104M234 96V104M240 96V104M246 96V104M252 96V104M258 96V104"/></svg></div>
+                        <div class="card-text">
+                            <h3>心音分析</h3>
+                            <p class="en">Heart Sounds</p>
+                            <span class="soon-tag">即将上线</span>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a class="card soon" href="../ErrorPage.html">
+                        <div class="card-cover card-art" aria-hidden="true"><svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="150" cy="100" r="58"/><path d="M150 100l28 -30M150 54v8M196 100h-8M104 100h8M117 67l6 6M183 133l-6 -6M117 133l6 -6"/><circle cx="150" cy="100" r="5" fill="currentColor"/></svg></div>
+                        <div class="card-text">
+                            <h3>血压检测原理</h3>
+                            <p class="en">Blood Pressure Measurement</p>
+                            <span class="soon-tag">即将上线</span>
+                        </div>
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+        <section class="group">
+            <h2>工具<span class="en">Utilities</span></h2>
+            <ul class="cards">
+                <li>
+                    <a class="card" href="./Translator.html">
+                        <div class="card-cover card-art" aria-hidden="true"><svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="72" y="48" width="84" height="84" rx="16" fill="#fff"/><rect x="144" y="74" width="84" height="84" rx="16" fill="#8b6f4e"/><g stroke="none" font-size="42" font-weight="600" text-anchor="middle"><text x="110" y="105" fill="#8b6f4e">文</text><text x="187" y="131" fill="#fff">A</text></g></svg></div>
+                        <div class="card-text">
+                            <h3>AI文字处理</h3>
+                            <p class="en">AI Translation &amp; Paraphrasing</p>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a class="card" href="./QRcode.html">
+                        <div class="card-cover card-art" aria-hidden="true"><svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="101" y="48" width="34" height="34" rx="6" stroke-width="7"/><rect x="113" y="60" width="10" height="10" rx="2" fill="currentColor" stroke="none"/><rect x="162" y="48" width="34" height="34" rx="6" stroke-width="7"/><rect x="174" y="60" width="10" height="10" rx="2" fill="currentColor" stroke="none"/><rect x="101" y="109" width="34" height="34" rx="6" stroke-width="7"/><rect x="113" y="121" width="10" height="10" rx="2" fill="currentColor" stroke="none"/><g fill="currentColor" stroke="none" transform="translate(0 -1)"><rect x="158" y="104" width="9" height="9" rx="2"/><rect x="180" y="104" width="9" height="9" rx="2"/><rect x="169" y="115" width="9" height="9" rx="2"/><rect x="191" y="115" width="9" height="9" rx="2"/><rect x="158" y="126" width="9" height="9" rx="2"/><rect x="180" y="126" width="9" height="9" rx="2"/><rect x="191" y="137" width="9" height="9" rx="2"/><rect x="169" y="137" width="9" height="9" rx="2"/><rect x="158" y="148" width="9" height="9" rx="2"/></g></svg></div>
+                        <div class="card-text">
+                            <h3>二维码识别</h3>
+                            <p class="en">QR Code Reader</p>
+                        </div>
+                    </a>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        说明：内容仅供参考，请自行确认其准确性和可靠性。<br>
+        如有疑问请发送邮件至<a href="mailto:service@wzbiotech.cn">service@wzbiotech.cn</a><br>
+        &copy;上海玟喆生物科技有限公司<br>
         地址：上海市青浦区公园路348号7层
     </footer>
 </body>

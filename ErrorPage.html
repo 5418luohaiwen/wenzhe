@@ -1,45 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ErrorPage</title>
     <link rel="icon" type="image/x-icon" href="./favicon.ico">
-    <link rel="stylesheet" href="./style sheet.css">
-    <style>
-        #Error{
-            text-align: center;
-            font-size: 22px;
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            top: 50%;
-        }
-        span{
-            color: red;
-        }
-    </style>
+    <link rel="stylesheet" href="./inner-pages.css">
 </head>
 <body>
-    <a href="./index.html" class="">
-        <div class="logo">
-            <img src="./Icon/Logo2.jpg" width="60px" alt="玟喆生物">
-            <ul>
-                <li>WZ</li>
-                <li>Biotech</li>
-            </ul>
-        </div>
-    </a>
-    <h1 class="central">
-         内容正在完善中
-    </h1>
-    <div id="Error">
-        抱歉，内容暂时无法访问，<span>5</span>秒后返回
-        <br>
-        Sorry, this content is temporarily unavailable
-    </div>
+    <header class="site-header">
+        <a href="./index.html" class="brand">
+            <img src="./Icon/Logo1.jpg" alt="玟喆生物">
+            <span>WZ<br>Biotech</span>
+        </a>
+        <a href="./index.html" class="back">← 返回主页</a>
+    </header>
+
+    <main class="notice">
+        <h1>内容正在完善中</h1>
+        <p>抱歉，内容暂时无法访问，<span id="countdown">5</span>秒后返回</p>
+        <p class="en">Sorry, this content is temporarily unavailable</p>
+    </main>
+
     <script>
-        var span_ = document.getElementsByTagName('span')[0],
+        var span_ = document.getElementById('countdown'),
             counting = 5,
             timer = setInterval(function(){
                 counting--;
@@ -51,5 +35,4 @@
             },1000)
     </script>
 </body>
-
 </html>
