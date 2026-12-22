@@ -17,6 +17,14 @@
         background-repeat: no-repeat;
         background-color: rgb(251, 251, 251);
         min-height: 100vh; /* 背景始终铺满整个屏幕，大屏下面不再留空 */
+        display: flex;
+        flex-direction: column;
+        }
+        /* 屏幕比内容高时，卡片区域撑开，说明始终贴在屏幕最底下 */
+        #selection{
+        margin-top: 0;
+        margin-bottom: 0;
+        flex-grow: 1;
         }
     </style>
     <noscript><style>#loading-overlay { display: none; }</style></noscript>

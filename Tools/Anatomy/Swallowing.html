@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>吞咽、呼吸与发声 · WZ Biotech</title>
+  <link rel="icon" href="../../favicon.ico">
+  <link rel="stylesheet" href="../../inner-pages.css">
+  <link rel="stylesheet" href="anatomy.css">
+  <link rel="stylesheet" href="swallowing.css">
+  <script defer src="swallowing.js"></script>
+</head>
+<body>
+<header class="site-header">
+        <a href="../../index.html" class="brand">
+            <img src="../../Icon/Logo1.jpg" alt="玟喆生物">
+            <span>WZ<br>Biotech</span>
+        </a>
+        <a href="../Tools%20catalogue.html" class="back">← 返回工具目录</a>
+    </header>
+<main class="wz-anatomy">
+  <div class="page-title"><h1>吞咽、呼吸与发声</h1><p class="en">Swallowing, Breathing &amp; Voice</p></div>
+  <noscript>请使用支持 JavaScript 的浏览器打开这个交互示意图。</noscript>
+  <section id="ep41" class="panel" aria-label="咽喉动态解剖">
+  <div class="bar">
+    <div class="switch sw-modes" role="group" aria-label="选择活动">
+      <button data-action="drink" aria-pressed="true">喝水</button>
+      <button data-action="air" aria-pressed="false">呼吸</button>
+      <button data-action="voice" aria-pressed="false">发声</button>
+      <button data-action="atlas" aria-pressed="false">认结构</button>
+    </div>
+    <div id="locate"><select class="form-select ep-find" aria-label="中英文结构定位">
+        <option value="">定位结构 · 中英对照</option>
+        <optgroup label="口、鼻与咽 Pharynx">
+          <option value="nose">鼻腔 · Nasal cavity</option>
+          <option value="mouth">口腔 · Oral cavity</option>
+          <option value="hard">硬腭 · Hard palate</option>
+          <option value="soft">软腭 · Soft palate</option>
+          <option value="tongue">舌 · Tongue</option>
+          <option value="np">鼻咽 · Nasopharynx</option>
+          <option value="op">口咽 · Oropharynx</option>
+          <option value="lp">喉咽 · Laryngopharynx</option>
+          <option value="constrict">咽下缩肌 · Inferior constrictor</option>
+          <option value="ues">食管上括约肌 · UES</option>
+          <option value="oe">食管 · Esophagus</option>
+        </optgroup>
+        <optgroup label="喉与气道 Airway">
+          <option value="ep">会厌 · Epiglottis</option>
+          <option value="inlet">喉口 · Laryngeal inlet</option>
+          <option value="la">喉 · Larynx</option>
+          <option value="vc">声带 · Vocal cords / Vocal folds</option>
+          <option value="glottis">声门裂 · Rima glottidis</option>
+          <option value="tr">气管 · Trachea</option>
+        </optgroup>
+        <optgroup label="喉的支架 Laryngeal skeleton">
+          <option value="hyoid">舌骨 · Hyoid bone</option>
+          <option value="thyroid">甲状软骨 · Thyroid cartilage</option>
+          <option value="cricoid">环状软骨 · Cricoid cartilage</option>
+          <option value="ary">杓状软骨 · Arytenoid cartilage</option>
+        </optgroup>
+      </select></div>
+  </div>
+  <div id="motion">
+    <div class="resp-choices" id="resp" hidden>
+      <div role="group" aria-label="气流方向"><button id="out" aria-pressed="true">呼气</button><button id="in" aria-pressed="false">吸气</button></div>
+      <div role="group" aria-label="气流出口"><button id="nose" aria-pressed="true">经鼻</button><button id="mouth" aria-pressed="false">经口</button></div>
+    </div>
+    <div class="sw-player">
+      <button id="play" class="solid" aria-label="从头播放">播放</button>
+      <input type="range" aria-label="动作进度" min="0" max="1000" value="545" id="clock">
+      <button id="restart" aria-label="从头重播">重播</button>
+      <select id="speed" aria-label="播放速度"><option value="1">常速演示</option><option value=".5">慢放 ½</option><option value=".25">慢放 ¼</option></select>
+    </div>
+    <div id="phases" role="group" aria-label="选择吞咽阶段">
+      <button data-phase="50">含水</button><button data-phase="239">推送</button><button data-phase="386">护气道</button>
+      <button data-phase="545">绕喉口</button><button data-phase="708">进食管</button><button data-phase="978">复位</button>
+    </div>
+    <div class="sw-state" aria-live="polite"><span id="route-key"></span><strong id="stage-label"></strong><span id="stage-text"></span></div>
+    <div class="sw-layout">
+      <figure class="sagittal">
+        <figcaption><span>后方</span><b>侧面剖视</b><span>前方</span></figcaption>
+        <svg class="sideview" viewBox="0 0 615 610" role="img" aria-label="成人头颈部侧面剖视，面向右。气管在前，食管在后。水通过咽进入食管，空气经过喉通往气管。">
+  <defs>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2=".4"><stop stop-color="#c7775c"/><stop offset=".3" stop-color="#f3ac89"/><stop offset=".72" stop-color="#fad0b3"/><stop offset="1" stop-color="#f8cfb0"/></linearGradient>
+    <linearGradient id="lip" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f2b299"/><stop offset=".55" stop-color="#c56556"/><stop offset="1" stop-color="#93433c"/></linearGradient>
+    <radialGradient id="cavity" gradientUnits="userSpaceOnUse" cx="237" cy="204" r="192"><stop stop-color="#722f2a"/><stop offset=".68" stop-color="#aa5346"/><stop offset="1" stop-color="#c67662"/></radialGradient>
+    <linearGradient id="mucosa" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e49778"/><stop offset=".45" stop-color="#f5ad90"/><stop offset=".84" stop-color="#cc6954"/><stop offset="1" stop-color="#a44f44"/></linearGradient>
+    <linearGradient id="tube" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#a56151"/><stop offset=".48" stop-color="#e39f85"/><stop offset=".88" stop-color="#eeb198"/><stop offset="1" stop-color="#a65949"/></linearGradient>
+    <linearGradient id="wind" x1="0" x2="1" y1="0" y2=".1"><stop stop-color="#7f5146"/><stop offset=".2" stop-color="#cb8c77"/><stop offset=".52" stop-color="#eeaf94"/><stop offset=".85" stop-color="#cf856e"/><stop offset="1" stop-color="#80453c"/></linearGradient>
+    <linearGradient id="ivory" x1="0" y1="0" x2=".1" y2="1"><stop stop-color="#fff3d1"/><stop offset=".45" stop-color="#f2cf9e"/><stop offset="1" stop-color="#ffecce"/></linearGradient>
+    <linearGradient id="cart" x1="0" x2="1" y2=".3"><stop stop-color="#77a7aa"/><stop offset=".45" stop-color="#c6dfde"/><stop offset="1" stop-color="#85b4be"/></linearGradient>
+    <linearGradient id="elastic" x1=".2" y1="0" x2=".8" y2=".3"><stop stop-color="#117061"/><stop offset=".48" stop-color="#55b799"/><stop offset="1" stop-color="#237562"/></linearGradient>
+    <radialGradient id="tongue" cx=".54" cy=".29" r=".72"><stop stop-color="#f19985"/><stop offset=".7" stop-color="#cf6c5b"/><stop offset="1" stop-color="#a1473f"/></radialGradient>
+    <pattern id="marrow" width="13" height="11" patternUnits="userSpaceOnUse"><path d="M0 1L4 5L2 11M5 4L9 1L13 4M6 7L10 9L13 7" fill="none" stroke="#9e6935" opacity=".38" stroke-width=".85"/></pattern>
+    <pattern id="fibrils" width="7" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(15)"><path d="M1 0V6M4 0V6" fill="none" stroke="#82392a" opacity=".3" stroke-width=".9"/></pattern>
+    <clipPath id="clipTongue"><use href="#tongueShape"/></clipPath>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- 脊柱位于咽后，右侧为面部。 -->
+    <path d="M99 11 H378 C377 35 378 53 391 73 Q409 104 450 129 C467 141 462 156 445 159 Q430 161 415 161 Q407 175 420 185 Q436 196 423 203 Q438 217 423 230 Q414 240 421 250 C446 295 420 321 373 326 Q313 335 302 383 Q301 432 324 524 Q331 566 337 600 H99Z" fill="url(#skin)" stroke="#b96e56" stroke-width="1.8"/>
+    <path d="M378 13 C377 56 406 98 449 126 M431 240 Q445 278 426 305 M362 322 Q312 334 303 375 M303 406 Q318 512 336 597" stroke="#fff3df" stroke-width="2.5" fill="none" opacity=".65"/>
+    <path d="M100 11 H343 L300 60 L204 62 L158 103 L100 89Z" fill="#c67e62" opacity=".6"/>
+    <path d="M99 15L197 13L206 38L236 35Q249 32 258 39L269 53L233 69L203 73L184 87Q159 114 126 87L99 83Z" fill="url(#ivory)" stroke="#b68153"/>
+    <path d="M101 24L187 20L193 50L248 46L232 59L181 73Q164 96 134 81L101 73Z" fill="url(#marrow)"/>
+    <path d="M191 46Q179 25 210 22L257 17Q271 27 251 41Q224 46 191 46Z" fill="url(#mucosa)" stroke="#9e4c39"/>
+    <path d="M202 40Q193 27 215 27L250 22Q254 35 236 38Z" fill="#8f4a3c"/>
+    <path d="M248 53Q306 34 338 27Q349 20 356 11H378Q377 50 399 85L383 99L338 49L249 65Z" fill="url(#ivory)" stroke="#b47e4c"/>
+    <path d="M314 42Q328 36 343 29L360 15L368 21Q363 33 374 56L361 60L342 44Z" fill="url(#marrow)"/>
+    <path d="M347 33L357 21Q366 18 364 31L370 53Q358 55 347 33Z" fill="#a55746" stroke="#d58469" stroke-width="3"/>
+    <path d="M97 86 C127 85 148 96 150 147 Q155 324 159 600 H98Z" fill="#e9b394"/>
+    <path d="M113 94 C158 110 149 161 154 196 Q167 406 169 600 H102Z" fill="#bd6e5a" opacity=".42"/>
+    <g id="spine"></g>
+    <path d="M149 92Q162 110 158 140 Q156 282 167 382 L172 600 L161 600 Q146 319 149 92Z" fill="#a15342" opacity=".72"/>
+    <!-- 鼻咽、口咽和喉咽共用连续的黏膜轮廓。 -->
+    <path id="posterior" fill="url(#cavity)" stroke="#9f4d3c" stroke-width="2"/>
+    <path id="wallFibers" fill="none" stroke="#9f5642" stroke-width="9" opacity=".64"/>
+    <g id="constrictors" stroke="#f5c4a7" stroke-width="1" fill="none" opacity=".76"></g>
+    <path d="M187 109 C191 84 213 77 243 71 Q275 56 312 51 Q364 40 389 84 Q412 122 446 137 Q453 148 439 151 Q415 147 416 164 L384 159 L375 136 Q340 129 302 138 L222 146 Q208 154 199 174Z" fill="url(#cavity)"/>
+    <path d="M213 83 Q274 59 309 55 C342 50 374 63 388 89 Q415 131 448 137 Q460 149 444 151" fill="none" stroke="#7e4333" stroke-width="2"/>
+    <path d="M374 92Q389 103 418 128Q428 133 435 132Q420 136 421 143Q409 140 399 127Z" fill="url(#mucosa)"/>
+    <path d="M388 86Q419 119 453 134Q462 143 456 151L447 151Q450 143 435 139L395 108Z" fill="url(#cart)" opacity=".8"/>
+    <path d="M414 162Q420 145 430 147Q442 155 456 149Q450 156 440 158Q426 157 414 162Z" fill="#753c34"/>
+    <g stroke="#974235" stroke-width="1.3" fill="url(#mucosa)">
+      <path d="M257 68Q299 50 332 62Q332 71 314 72Q299 69 275 80C262 87 249 78 257 68Z"/>
+      <path d="M233 88C256 71 276 82 315 76Q358 72 361 93Q344 89 321 95Q290 101 266 101C244 111 218 104 233 88Z"/>
+      <path d="M223 117C260 94 317 104 344 96C362 93 380 108 380 124C365 118 347 115 327 121Q280 125 248 133C223 139 210 129 223 117Z"/>
+    </g>
+    <path d="M265 71 Q297 58 322 64 M237 92Q248 82 276 86T343 84 M227 120 C250 105 291 113 330 106Q365 100 371 112" stroke="#ffc4a9" stroke-width="2" opacity=".72" fill="none"/>
+    <path d="M269 147 Q313 141 355 137 Q380 129 389 134 L403 161 L399 184 L382 190 Q363 164 327 167 Q288 166 269 172Z" fill="url(#ivory)" stroke="#af7749" stroke-width="1.4"/>
+    <path d="M284 152Q360 145 383 139L395 169L372 163Q347 152 294 163Z" fill="url(#marrow)"/>
+    <path d="M274 168 C326 157 364 160 386 179 L393 202 H417V228L322 269L201 280L200 161Z" fill="url(#cavity)"/>
+    <path d="M268 164C321 156 364 159 385 176" fill="none" stroke="#d88e73" stroke-width="5"/>
+    <path d="M384 152 Q392 166 394 181L396 198Q387 201 381 196 L381 177Q376 143 384 152Z" fill="#fff8e7" stroke="#ba8659"/>
+    <path d="M415 161 Q407 177 429 193 Q435 204 420 204 L396 202 Q395 189 405 177Z" fill="url(#lip)" stroke="#a45e50"/>
+    <path d="M399 200 Q412 196 425 200" fill="none" stroke="#fba393" stroke-width="2.4"/>
+    <path id="lip-gap" fill="#fff"/>
+    <g id="lower-jaw">
+      <path d="M402 202Q419 197 427 205Q440 215 421 229Q414 239 423 252Q431 278 410 292L350 308L310 317L279 286L351 237Z" fill="url(#skin)"/>
+      <path d="M365 239Q370 222 385 219 Q396 226 393 242L407 270Q412 294 383 297Q351 293 357 267Z" fill="url(#ivory)" stroke="#bd8660" stroke-width="1.5"/>
+      <path d="M375 248Q388 234 393 260L400 277Q388 297 369 282Q368 270 375 248Z" fill="url(#marrow)"/>
+      <path d="M379 206Q387 202 391 206Q389 224 388 239Q381 257 377 244L378 222Z" fill="#fff5e2" stroke="#a66c4b"/>
+      <path d="M394 204Q409 200 425 203Q436 213 418 221C397 227 391 216 394 204Z" fill="url(#lip)" stroke="#a35948"/>
+      <path d="M402 219Q415 222 421 217" fill="none" stroke="#eda791" stroke-width="3"/>
+    </g>
+    <path d="M278 321 Q322 307 354 272 Q366 254 381 263 L375 296 Q349 314 291 335Z" fill="#ac5640" opacity=".54"/>
+    <path id="tongueShape" fill="url(#tongue)" stroke="#944035" stroke-width="1.6"/>
+    <g clip-path="url(#clipTongue)">
+      <g id="tongueFibers"></g>
+      <path id="tongue-glow" stroke="#ffbaa0" fill="none" stroke-width="7" opacity=".55"/>
+    </g>
+    <path id="palate" stroke="#8c4334" fill="url(#mucosa)" stroke-width="1.6"/>
+    <path id="palate-detail" stroke="#ffccb3" fill="none" stroke-width="2.7"/>
+    <!-- 食管壁和腔分开画，腔只在水经过时局部扩张。 -->
+    <path id="eso-muscle" fill="url(#tube)" stroke="#a15c48" stroke-width="1.3"/>
+    <path id="wall-texture" fill="url(#fibrils)" opacity=".55"/>
+    <path id="esophagus" fill="#793e37" stroke="#f6be9d" stroke-width="1.7"/>
+    <path id="esoph-edge" stroke="#9e4236" stroke-width="1.8" fill="none"/>
+    <path id="sphincter" stroke="#993d37" fill="url(#lip)" stroke-width="1.4"/>
+    <path id="trachea" fill="url(#wind)" stroke="#8e5142" stroke-width="2"/>
+    <g id="tracheal-rings" stroke="#507e87" stroke-width="1.35" fill="url(#cart)"></g>
+    <g id="voice-box">
+      <path d="M227 452 C207 424 213 381 217 364Q218 342 229 348L248 371L267 348Q281 335 275 321L295 340L295 431L284 456Z" fill="url(#mucosa)" stroke="#9f5841" stroke-width="1.6"/>
+      <path d="M234 373 Q236 409 237 454 L278 454 Q276 432 276 405 Q289 383 276 355 L272 344L239 319Z" fill="url(#wind)"/>
+      <path d="M240 343Q252 354 254 369Q272 358 273 345 Q268 327 244 310L217 317Z" fill="url(#cavity)"/>
+      <path d="M274 354 L282 321Q292 308 306 318L302 349Z" fill="#f1c5a6" stroke="#bb7854"/>
+      <path d="M285 315 C274 302 295 298 304 304 Q318 308 306 325 Q299 338 290 332 Q299 316 285 315Z" fill="url(#ivory)" stroke="#ab7540" stroke-width="1.6"/>
+      <path d="M294 341 C304 333 310 351 305 367L294 402Q285 417 281 398L282 363Z" fill="url(#cart)" stroke="#528895" stroke-width="1.8"/>
+      <path d="M226 449 Q216 443 219 418 L220 393 Q229 384 235 397L235 443Q232 453 226 449Z M281 424Q297 418 293 438Q292 450 282 452Z" stroke="#497987" fill="url(#cart)" stroke-width="1.5"/>
+      <g id="arytenoid">
+        <path d="M219 390Q216 376 221 357 Q226 344 233 358L248 380L248 392Q246 398 231 395Z" stroke="#588493" stroke-width="1.5" fill="url(#cart)"/>
+        <path d="M218 358 Q221 342 228 344 L232 355Z" fill="#a2cdcc" stroke="#578589"/>
+      </g>
+      <path d="M245 365 Q262 360 279 372L280 379Q255 373 246 378Z" stroke="#9b4c42" stroke-width="1.1" fill="#dc8d78"/>
+      <path id="true-fold" fill="#fff5d6" stroke="#994e42" stroke-width="1.4"/>
+      <path d="M245 404Q263 411 275 403 M243 409Q256 416 275 410" fill="none" stroke="#ffdfc5" opacity=".55"/>
+      <path id="epiglottis" fill="url(#elastic)" stroke="#075d51" stroke-width="1.8"/>
+      <path id="epiridge" fill="none" stroke="#b2e6c0" stroke-width="2" opacity=".9"/>
+    </g>
+    <path id="liquid" fill="#1e9ae6" stroke="#d7f5ff" stroke-width="1.65" opacity=".98"/>
+    <path id="glimmer" fill="none" stroke="#bceaff" stroke-width="2.9"/>
+    <path id="airpath" fill="none" stroke="var(--stream)" stroke-width="12" opacity=".18"/>
+    <g id="airjets" fill="none" stroke="var(--stream)" stroke-width="4.6"/>
+    <g id="sound" fill="none" stroke="#8b5ac2" stroke-width="3.7"><path d="M451 203q8 10 0 20"/><path d="M460 196q15 17 0 34"/><path d="M469 189q23 24 0 48"/></g>
+    <g id="leaders" stroke-linejoin="round"></g>
+    <g id="target" fill="none" stroke="#0d5b59"><circle r="14" stroke="#fff" stroke-width="6"/><circle r="14" stroke-width="3"/><circle r="3.2" fill="#0d5b59" stroke="white"/></g>
+  </g>
+</svg>
+
+      </figure>
+      <div class="detail-pair">
+        <figure class="detail">
+          <figcaption><b>喉口俯视</b><span>入口处</span></figcaption>
+          <svg viewBox="0 0 270 210" role="img" aria-label="从上往下看，图上为舌根，图下为食管方向，吞咽时显示水绕过喉口两侧的一种走法。">
+  <defs>
+    <radialGradient id="recess"><stop stop-color="#481e1d"/><stop offset=".65" stop-color="#9a433b"/><stop offset=".93" stop-color="#b75e51"/><stop offset="1" stop-color="#edb292"/></radialGradient>
+    <radialGradient id="leaf"><stop stop-color="#93d9b4"/><stop offset=".6" stop-color="#48ae8e"/><stop offset="1" stop-color="#1a735f"/></radialGradient>
+    <linearGradient id="ridge" x1="0" x2="1" y1=".25" y2="1"><stop stop-color="#f6af97"/><stop offset=".72" stop-color="#de7d69"/><stop offset="1" stop-color="#ab5040"/></linearGradient>
+    <path id="left-channel" d="M128 23 C106 34 66 35 56 84 S54 166 135 183"/>
+    <path id="right-channel" d="M142 23 C163 32 206 44 214 84 S218 166 135 183"/>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M135 8C63 5 17 41 24 113C30 174 58 198 135 198Q238 204 246 113C254 32 201 9 135 8Z" fill="url(#recess)" stroke="#b1705e" stroke-width="1.3"/>
+    <g id="inlet-half">
+      <path d="M135 30 C114 50 82 53 65 66 Q28 106 58 145 Q40 122 65 102 Q73 87 76 59 Q110 80 135 80Z" fill="#ec9881" opacity=".9"/>
+      <path d="M78 61 Q57 112 91 157 C100 171 118 175 133 162 L130 134 Q97 94 113 69Z" fill="url(#ridge)" stroke="#9e473a" stroke-width="1.2"/>
+      <path d="M84 77Q77 107 98 141" fill="none" stroke="#fcbba3" stroke-width="4"/>
+      <path d="M39 70Q73 15 135 32L135 8Q64 5 39 70Z" fill="url(#ridge)"/>
+      <ellipse cx="105" cy="150" rx="17" ry="14" fill="url(#ridge)" stroke="#964438"/>
+      <ellipse cx="101" cy="144" rx="7" ry="3" fill="#ffd4b8" opacity=".72"/>
+    </g>
+    <use href="#inlet-half" transform="translate(270 0) scale(-1 1)"/>
+    <path d="M135 45 C83 51 76 106 108 136 Q135 154 162 136 C194 106 187 51 135 45" fill="#4c2221" stroke="#8b403a" stroke-width="1.9"/>
+    <path id="inlet-fold" fill="#f9d7b7" stroke="#cf8970" stroke-width="1.5"/>
+    <path id="top-leaf" fill="url(#leaf)" stroke="#0c6252" stroke-width="1.8"/>
+    <path id="top-ridge" fill="none" stroke="#b5efcd" opacity=".65" stroke-width="2.5"/>
+    <ellipse id="food-entry" cx="135" cy="181" rx="25" ry="3" fill="#542629" stroke="#e49b86" stroke-width="1.2"/>
+    <g id="lateral-flow" fill="none" stroke="#36b4ff" stroke-width="13">
+      <use href="#left-channel"/><use href="#right-channel"/>
+    </g>
+    <g id="lateral-glow" fill="none" stroke="#d8f8ff" stroke-width="3">
+      <use href="#left-channel"/><use href="#right-channel"/>
+    </g>
+    <g id="top-annotation">
+      <path d="M13 96L54 110M257 96L216 110" stroke="white" stroke-width="3.5"/><path d="M13 96L54 110M257 96L216 110" stroke="#724a38" stroke-width="1.2"/>
+      <g fill="#62392b"><circle cx="54" cy="110" r="2.8"/><circle cx="216" cy="110" r="2.8"/></g>
+    </g>
+  </g>
+</svg>
+
+          <p id="inlet-caption"></p>
+        </figure>
+        <figure class="detail">
+          <figcaption><b>声带俯视</b><span>喉内深处</span></figcaption>
+          <svg viewBox="0 0 270 210" role="img" aria-label="单独看喉内声带。靠前的两端在图上方相连，后端在图下方分开或靠拢。">
+  <defs>
+    <radialGradient id="scope-wet"><stop stop-color="#482021"/><stop offset=".62" stop-color="#6a2b27"/><stop offset=".8" stop-color="#b86355"/><stop offset="1" stop-color="#eaaa92"/></radialGradient>
+    <linearGradient id="vocal" x1="0" x2="1" y1=".45" y2=".55"><stop stop-color="#ffe7ce"/><stop offset=".48" stop-color="#fff9e5"/><stop offset="1" stop-color="#d99579"/></linearGradient>
+    <clipPath id="v-gap"><path id="hole"/></clipPath>
+  </defs>
+  <g transform="translate(135 103)" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse rx="102" ry="96" fill="url(#scope-wet)" stroke="#ab6857" stroke-width="1.5"/>
+    <ellipse rx="74" ry="77" fill="#371819"/>
+    <g clip-path="url(#v-gap)" fill="none" stroke="#a47060" opacity=".64" stroke-width="4">
+      <path d="M-59 49Q0 26 59 49M-55 30Q0 7 55 30M-47 10Q0 -9 47 10M-45 -8Q0 -27 45 -8"/>
+    </g>
+    <g id="fold-side">
+      <path d="M0 -92C53 -96 93 -65 97 -6C107 83 45 90 0 85L0 55L68 -9L0 -69Z" fill="url(#ridge)"/>
+      <path class="fold-surround" fill="url(#mucosa)" stroke="#ab5245" stroke-width="1.2"/>
+      <path class="fold-tissue" fill="url(#vocal)" stroke="#ad5f4f" stroke-width="1.2"/>
+      <path class="fold-border" fill="none" stroke="#fff4d5" stroke-width="2.7"/>
+      <g class="joint">
+        <path d="M-1 39 Q26 29 29 54Q32 70 13 71Q-2 72 -1 60Z" fill="url(#mucosa)" stroke="#96473c"/>
+        <path d="M4 44Q12 39 17 45M19 48L21 51" fill="none" stroke="#ffd4ba" stroke-width="2.5"/>
+      </g>
+      <path d="M46 -54 Q93 -21 68 33M59 -52Q93 -17 81 14" fill="none" stroke="#ffa890" stroke-width="1.8" opacity=".75"/>
+      <path d="M49 -65Q86 -42 87 -3" fill="none" stroke="#ffdfc7" stroke-width="3" opacity=".57"/>
+    </g>
+    <use href="#fold-side" transform="scale(-1 1)"/>
+    <path d="M-62 -60 Q0 -105 62 -60 Q0 -78 -62 -60" fill="#efa791" stroke="#b06450"/>
+  </g>
+</svg>
+
+          <p id="cord-caption"></p>
+        </figure>
+      </div>
+    </div>
+    <div class="sw-lesson"><span id="locator-note"></span><span id="sw-lesson"></span></div>
+  </div>
+  <div id="atlas" hidden>
+    <div class="atlas-text"><strong>喉骨架 · 后上方观</strong><p>会厌软骨、甲状软骨和环状软骨各一块。杓状软骨、小角软骨和楔状软骨各有左右一对。</p></div>
+    <svg class="ep-bones" role="img" aria-label="从后上方看放大的喉骨架，舌骨在上，三种单块软骨为会厌、甲状和环状软骨，成对的小软骨为楔状、小角和杓状软骨。">
+      <g class="ep-sk" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6">
+        <path d="M120 318 L120 431 Q196 460 272 431 L272 318Z" fill="var(--ep-breath)" stroke="var(--ep-cart-edge)"/>
+        <path d="M165 322 L227 322 L227 437 Q196 447 165 437Z" fill="var(--ep-rose1)" stroke="var(--ep-rim)"/>
+        <g class="ep-sk-half">
+          <path d="M121 352 Q111 362 120 372 Q143 379 163 377 L163 360Z M120 382 Q109 392 121 402 Q140 408 163 408 L163 390Z M120 412 Q110 422 120 433 Q145 441 163 439 L163 421Z" stroke="var(--ep-cart-edge)" fill="var(--ep-cart)"/>
+          <path d="M193 162 L124 117 Q94 93 75 123 L64 186 L110 227 L179 208Z" fill="var(--ep-breath)" stroke="var(--ep-cart-edge)"/>
+          <path d="M196 172 L78 143 C71 111 61 86 48 105 Q42 113 55 168 Q43 223 65 272 Q88 295 95 329 Q101 349 117 326 L196 293Z" fill="var(--ep-cart)" stroke="var(--ep-cart-edge)" stroke-width="2.2"/>
+          <path d="M79 160 Q75 209 87 243 M63 177 Q58 214 71 250" stroke="var(--ep-cart-edge)" opacity=".5" fill="none"/>
+        </g>
+        <path d="M196 69 Q141 54 100 65 L39 73 C14 82 45 93 62 92 L123 86 Q196 104 269 86 L330 92 C347 93 378 82 353 73 L292 65 Q251 54 196 69Z" stroke="var(--ep-bone-rim)" stroke-width="2.4" fill="var(--ep-bone)"/>
+        <path d="M196 199 C180 151 148 137 130 89 C106 22 164 23 196 31 C228 23 286 22 262 89 C244 137 212 151 196 199Z" stroke="var(--ep-leaf-ink)" fill="var(--ep-leaf)" stroke-width="2.1"/>
+        <path d="M196 44 L196 180" stroke="var(--ep-leaf-lite)" stroke-width="3"/>
+        <path d="M147 254 Q152 229 185 230 Q196 234 207 230 Q240 229 245 254 L288 310 C295 352 251 357 195 360 C141 357 97 352 104 310Z" fill="var(--ep-cart)" stroke="var(--ep-cart-edge)" stroke-width="2.3"/>
+        <path d="M130 142 Q196 119 262 142 Q266 201 239 256 Q198 284 153 256 Q126 200 130 142Z" stroke="var(--ep-rim)" fill="var(--ep-depth)"/>
+        <path d="M117 317 Q196 342 275 317 M195 282 L195 343" stroke="var(--ep-cart-edge)" fill="none" opacity=".65"/>
+        <g class="ep-small-half">
+          <path d="M146 109 Q114 123 121 168 Q134 207 159 229 L173 215 Q151 178 155 142Z" fill="var(--ep-rose1)" stroke="var(--ep-rim)"/>
+          <path d="M116 140 Q125 129 135 142 L148 175 Q149 190 137 188 Q113 159 116 140Z" fill="var(--ep-cart)" stroke="var(--ep-cart-edge)" stroke-width="2.1"/>
+          <path d="M195 177 L158 241 L174 246 Q190 217 196 178Z" fill="var(--ep-ivory)" stroke="var(--ep-rim)"/>
+          <path d="M155 210 Q150 200 149 193 Q145 181 137 195 C131 209 143 219 154 221Z" fill="var(--ep-cart)" stroke="var(--ep-cart-edge)" stroke-width="2.2"/>
+          <path d="M144 215 C131 227 134 242 114 258 Q113 268 130 267 L170 267 Q189 267 184 248 Q167 234 160 216 Q151 205 144 215Z" fill="var(--ep-cart)" stroke="var(--ep-cart-edge)" stroke-width="2.2"/>
+          <path d="M151 219 Q150 247 129 261 L161 256 L176 258" fill="var(--ep-breath)" stroke="var(--ep-cart-edge)"/>
+        </g>
+      </g>
+      <g class="ep-sk-labels"></g>
+    </svg>
+    <p class="tip">找一找两条白色声带。它们的前端相接，后端分别连在两侧的杓状软骨上。换到“呼吸”和“发声”，对比后端分开和靠拢时的声门。</p>
+  </div>
+</section>
+
+  <div class="footline">
+    <span>成人解剖教学示意。动作经过放慢，实际吞咽路径与时序因人而异。</span>
+    <details><summary>参考资料</summary><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2597750/" target="_blank" rel="noreferrer">Matsuo &amp; Palmer · Feeding and swallowing</a><a href="https://www.nidcd.nih.gov/news/multimedia/how-does-human-body-produce-voice-and-speech-text-version" target="_blank" rel="noreferrer">NIDCD · Voice and speech</a></details>
+  </div>
+</main>
+<footer class="site-footer">
+        说明：内容仅供参考，请自行确认其准确性和可靠性。<br>
+        如有疑问请发送邮件至<a href="mailto:service@wzbiotech.cn">service@wzbiotech.cn</a><br>
+        &copy;上海玟喆生物科技有限公司<br>
+        地址：上海市青浦区公园路348号7层
+    </footer>
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>眼外肌与双眼运动 · WZ Biotech</title>
+  <link rel="icon" href="../../favicon.ico">
+  <link rel="stylesheet" href="../../inner-pages.css">
+  <link rel="stylesheet" href="anatomy.css">
+  <link rel="stylesheet" href="eyes.css">
+  <script defer src="eyes.js"></script>
+</head>
+<body>
+<header class="site-header">
+        <a href="../../index.html" class="brand">
+            <img src="../../Icon/Logo1.jpg" alt="玟喆生物">
+            <span>WZ<br>Biotech</span>
+        </a>
+        <a href="../Tools%20catalogue.html" class="back">← 返回工具目录</a>
+    </header>
+<main class="wz-anatomy">
+  <div class="page-title"><h1>眼外肌与双眼运动</h1><p class="en">Eye Muscles &amp; Binocular Gaze</p></div>
+  <noscript>请使用支持 JavaScript 的浏览器打开这个交互示意图。</noscript>
+  <section id="eye-nm7" class="panel" aria-label="眼球运动交互模型">
+  <div class="bar">
+    <div class="switch" role="group" aria-label="观察方式">
+      <button data-mode="gaze" aria-pressed="true">双眼配合</button>
+      <button data-mode="single" aria-pressed="false">神经与单肌</button>
+    </div>
+    <div class="eye-ops">
+      <button data-action="play" disabled>重播</button>
+      <button data-action="center">回正</button>
+    </div>
+  </div>
+  <div class="eye-scene">
+    <div class="eye-face">
+      <div class="eye-names"><b>本人的右眼 <small>R</small></b><span>面对你</span><b>本人的左眼 <small>L</small></b></div>
+      <svg class="both-eyes" viewBox="0 0 704 197" aria-label="从正面观察两眼。画面左侧是本人的右眼。" role="img">
+        <defs>
+          
+            <radialGradient id="en7-ball" cx=".38" cy=".30" r=".74">
+              <stop offset="0" stop-color="var(--sclera)"/><stop offset=".62" stop-color="var(--sclera)"/>
+              <stop offset=".88" stop-color="#e6e9e9"/><stop offset="1" stop-color="var(--shadow)"/>
+            </radialGradient>
+            <radialGradient id="en7-pigment">
+              <stop offset=".3" stop-color="var(--deep)"/><stop offset=".52" stop-color="var(--iris)"/><stop offset=".75" stop-color="var(--viz-series-6)"/>
+              <stop offset=".94" stop-color="var(--iris)"/><stop offset="1" stop-color="var(--deep)"/>
+            </radialGradient>
+            <linearGradient id="en7-sheet" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stop-color="var(--deep)" stop-opacity=".2"/><stop offset=".43" stop-color="var(--sclera)" stop-opacity=".15"/>
+              <stop offset="1" stop-color="var(--deep)" stop-opacity=".23"/>
+            </linearGradient>
+            <g id="en7-iris">
+              <circle r="50" fill="url(#en7-pigment)" stroke="var(--deep)" stroke-width="2.8"/>
+              <g class="en-fibers" stroke-linecap="round" fill="none"></g>
+              <circle r="21" fill="var(--pig)" stroke="var(--deep)" stroke-width="1.5"/>
+              <path d="M0 -12 V-39" stroke="var(--deep)" stroke-width="7" stroke-linecap="round"/>
+              <path d="M0 -12 V-39" stroke="var(--signal)" stroke-width="4.5" stroke-linecap="round"/>
+              <circle cy="-38" r="3.7" fill="var(--signal)"/>
+            </g>
+            <g id="en7-shine">
+              <ellipse cx="-16" cy="-14" rx="7.7" ry="5.9" fill="var(--sclera)" opacity=".93" transform="rotate(-32 -16 -14)"/>
+              <circle cx="-24" cy="-4" r="2.7" fill="var(--sclera)" opacity=".9"/>
+              <path d="M19 37 Q34 32 39 16" fill="none" stroke="var(--sclera)" opacity=".46" stroke-width="2.4" stroke-linecap="round"/>
+            </g>
+            <path id="en7-rect" d="M144 11 Q165 5 186 11 C188 26 188 39 184 50 Q165 54 146 50 C142 39 142 26 144 11Z"/>
+            <g id="en7-rect-tissue">
+              <use href="#en7-rect" fill="currentColor" stroke="var(--ink)" stroke-opacity=".32" stroke-width="1.05"/>
+              <use href="#en7-rect" fill="url(#en7-sheet)"/>
+              <path fill="none" stroke="var(--sclera)" stroke-opacity=".52" stroke-width="1" d="M148 12 Q146 33 150 48 M153 11 Q152 31 155 49 M159 12 L160 50 M165 9 L165 51 M171 11 L170 50 M177 11 Q178 31 175 49 M182 12 Q184 33 180 48"/>
+              <path d="M145 41 Q164 45 185 41 L184 50 Q165 54 146 50Z" fill="var(--sclera)" opacity=".42"/>
+              <path d="M146 50 Q165 54 184 50" stroke="var(--deep)" stroke-opacity=".27" fill="none"/>
+            </g>
+          
+          <linearGradient id="bridgeFade" x1="0" x2="0" y1="0" y2="1">
+            <stop stop-color="white" stop-opacity="0"/><stop offset=".29" stop-color="white"/>
+            <stop offset=".62" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+          </linearGradient>
+          <mask id="bridgeMask"><rect x="278" y="20" width="149" height="145" fill="url(#bridgeFade)"/></mask>
+          <linearGradient id="noseBridge"><stop stop-color="#aa603a" stop-opacity="0"/><stop offset=".28" stop-color="#bc7042" stop-opacity=".16"/><stop offset=".5" stop-color="#fff9ed"/><stop offset=".73" stop-color="#bc7042" stop-opacity=".16"/><stop offset="1" stop-color="#aa603a" stop-opacity="0"/></linearGradient>
+          <radialGradient id="faceWash"><stop stop-color="#ffe0c0" stop-opacity=".55"/><stop offset="1" stop-color="#f8cfa8" stop-opacity="0"/></radialGradient>
+        </defs>
+        <ellipse cx="352" cy="97" rx="349" ry="91" fill="url(#faceWash)"/>
+        <path d="M282 8 Q330 65 286 175 Q352 156 418 175 Q374 65 422 8 Q352 45 282 8Z" fill="url(#noseBridge)" mask="url(#bridgeMask)" opacity=".78"/>
+        <g data-face="R" transform="translate(327 0) scale(-1 1)">
+        <defs>
+          <radialGradient id="en7-skin-R"><stop offset="0" stop-color="var(--skin)" stop-opacity=".85"/><stop offset=".66" stop-color="var(--skin)" stop-opacity=".49"/><stop offset="1" stop-color="var(--skin)" stop-opacity="0"/></radialGradient>
+          <radialGradient id="en7-white-R" cx=".48" cy=".59" r=".62"><stop offset=".42" stop-color="var(--sclera)"/><stop offset=".84" stop-color="var(--shadow)"/><stop offset="1" stop-color="var(--skin-line)"/></radialGradient>
+          <linearGradient id="en7-lidshade-R" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--deep)" stop-opacity=".42"/><stop offset=".3" stop-color="var(--deep)" stop-opacity="0"/><stop offset=".81" stop-color="var(--skin-line)" stop-opacity="0"/><stop offset="1" stop-color="var(--skin-line)" stop-opacity=".19"/></linearGradient>
+          <clipPath id="en7-opening-R"><path class="en-opening"/></clipPath>
+        </defs>
+        <g class="en-geo">
+          <ellipse cx="166" cy="95" rx="166" ry="93" fill="url(#en7-skin-R)"/>
+          <path d="M12 105 Q7 75 32 45 C38 35 30 27 37 13" stroke="var(--skin-line)" opacity=".22" stroke-width="1.45" fill="none"/>
+          <path d="M44 37 C80 23 145 5 212 11 Q255 16 300 42 Q258 27 215 24 C151 17 102 42 54 46 Q40 46 44 37Z" fill="var(--eyelash)" opacity=".74"/>
+          <g class="en-brow-hair" stroke="var(--eyelash)" fill="none" stroke-width="1" stroke-linecap="round"></g>
+          <path class="en-crease" fill="none" stroke="var(--skin-line)" stroke-opacity=".62" stroke-width="1.7" stroke-linecap="round"/>
+          <path class="en-lowercrease" fill="none" stroke="var(--skin-line)" stroke-opacity=".37" stroke-width="1.4" stroke-linecap="round"/>
+          <path class="en-opening" fill="url(#en7-white-R)" stroke="var(--skin-line)" stroke-width="1.7"/>
+          <g clip-path="url(#en7-opening-R)">
+            <path d="M20 130 Q44 118 51 135 M48 131 L54 128 M303 101 Q273 107 264 118 M283 106 Q265 102 260 105 M60 91 Q71 105 90 102" fill="none" stroke="var(--red)" opacity=".23" stroke-width=".9"/>
+            <g class="en-orb">
+              <use href="#en7-iris" class="en-rotation"/><use href="#en7-shine" class="en-glint"/>
+            </g>
+            <path d="M11 117 Q31 106 48 125 Q38 137 10 130Z" fill="#ef9a86" stroke="var(--skin-line)" stroke-opacity=".5"/>
+            <path d="M30 121 Q36 118 43 124" stroke="var(--sclera)" stroke-width="1.8" stroke-opacity=".85" fill="none"/>
+            <path class="en-opening" fill="url(#en7-lidshade-R)"/>
+          </g>
+          <path class="en-lower" fill="none" stroke="var(--skin-line)" stroke-width="2" stroke-linecap="round"/>
+          <path class="en-upper" fill="none" stroke="var(--brow)" stroke-width="4.2" stroke-linecap="round"/>
+          <path class="en-lashes" fill="none" stroke="var(--eyelash)" stroke-width="1.25" stroke-linecap="round"/>
+        </g>
+      </g>
+        <g data-face="L" transform="translate(377 0)">
+        <defs>
+          <radialGradient id="en7-skin-L"><stop offset="0" stop-color="var(--skin)" stop-opacity=".85"/><stop offset=".66" stop-color="var(--skin)" stop-opacity=".49"/><stop offset="1" stop-color="var(--skin)" stop-opacity="0"/></radialGradient>
+          <radialGradient id="en7-white-L" cx=".48" cy=".59" r=".62"><stop offset=".42" stop-color="var(--sclera)"/><stop offset=".84" stop-color="var(--shadow)"/><stop offset="1" stop-color="var(--skin-line)"/></radialGradient>
+          <linearGradient id="en7-lidshade-L" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--deep)" stop-opacity=".42"/><stop offset=".3" stop-color="var(--deep)" stop-opacity="0"/><stop offset=".81" stop-color="var(--skin-line)" stop-opacity="0"/><stop offset="1" stop-color="var(--skin-line)" stop-opacity=".19"/></linearGradient>
+          <clipPath id="en7-opening-L"><path class="en-opening"/></clipPath>
+        </defs>
+        <g class="en-geo">
+          <ellipse cx="166" cy="95" rx="166" ry="93" fill="url(#en7-skin-L)"/>
+          <path d="M12 105 Q7 75 32 45 C38 35 30 27 37 13" stroke="var(--skin-line)" opacity=".22" stroke-width="1.45" fill="none"/>
+          <path d="M44 37 C80 23 145 5 212 11 Q255 16 300 42 Q258 27 215 24 C151 17 102 42 54 46 Q40 46 44 37Z" fill="var(--eyelash)" opacity=".74"/>
+          <g class="en-brow-hair" stroke="var(--eyelash)" fill="none" stroke-width="1" stroke-linecap="round"></g>
+          <path class="en-crease" fill="none" stroke="var(--skin-line)" stroke-opacity=".62" stroke-width="1.7" stroke-linecap="round"/>
+          <path class="en-lowercrease" fill="none" stroke="var(--skin-line)" stroke-opacity=".37" stroke-width="1.4" stroke-linecap="round"/>
+          <path class="en-opening" fill="url(#en7-white-L)" stroke="var(--skin-line)" stroke-width="1.7"/>
+          <g clip-path="url(#en7-opening-L)">
+            <path d="M20 130 Q44 118 51 135 M48 131 L54 128 M303 101 Q273 107 264 118 M283 106 Q265 102 260 105 M60 91 Q71 105 90 102" fill="none" stroke="var(--red)" opacity=".23" stroke-width=".9"/>
+            <g class="en-orb">
+              <use href="#en7-iris" class="en-rotation"/><use href="#en7-shine" class="en-glint"/>
+            </g>
+            <path d="M11 117 Q31 106 48 125 Q38 137 10 130Z" fill="#ef9a86" stroke="var(--skin-line)" stroke-opacity=".5"/>
+            <path d="M30 121 Q36 118 43 124" stroke="var(--sclera)" stroke-width="1.8" stroke-opacity=".85" fill="none"/>
+            <path class="en-opening" fill="url(#en7-lidshade-L)"/>
+          </g>
+          <path class="en-lower" fill="none" stroke="var(--skin-line)" stroke-width="2" stroke-linecap="round"/>
+          <path class="en-upper" fill="none" stroke="var(--brow)" stroke-width="4.2" stroke-linecap="round"/>
+          <path class="en-lashes" fill="none" stroke="var(--eyelash)" stroke-width="1.25" stroke-linecap="round"/>
+        </g>
+      </g>
+      </svg>
+      <div class="pair-text" aria-live="polite"><div id="r-caption"></div><div id="l-caption"></div></div>
+    </div>
+    <div class="eye-side">
+      <section id="gaze-control" aria-label="选择注视方向">
+        <div class="label">让双眼一起看</div>
+        <p class="sub">按人物本人的左右命名，箭头对应画面。</p>
+        <div class="gaze-pad" role="group" aria-label="九个注视方向">
+          <button data-gaze="-1,-1"><i>↖</i>右上</button><button data-gaze="0,-1"><i>↑</i>向上</button><button data-gaze="1,-1"><i>↗</i>左上</button>
+          <button data-gaze="-1,0"><i>←</i>向右</button><button data-gaze="0,0" aria-pressed="true"><i>◎</i>平视</button><button data-gaze="1,0"><i>→</i>向左</button>
+          <button data-gaze="-1,1"><i>↙</i>右下</button><button data-gaze="0,1"><i>↓</i>向下</button><button data-gaze="1,1"><i>↘</i>左下</button>
+        </div>
+      </section>
+      <section id="muscle-control" hidden aria-label="选择一条脑神经或一块肌肉">
+        <div class="sub">选择演示眼</div>
+        <div class="sides" role="group" aria-label="演示眼"><button data-side="R">右眼</button><button data-side="both">双侧同名肌</button><button data-side="L">左眼</button></div>
+        <div class="sub">选脑神经，高亮它支配的肌肉</div>
+        <div class="nerves" role="group" aria-label="脑神经">
+          <button data-nerve="III" aria-label="动眼神经 Oculomotor nerve"><b>III</b> 动眼</button>
+          <button data-nerve="IV" aria-label="滑车神经 Trochlear nerve"><b>IV</b> 滑车</button>
+          <button data-nerve="VI" aria-label="外展神经 Abducens nerve"><b>VI</b> 外展</button>
+        </div>
+        <div class="sub">点肌肉，看它单独收缩的效果</div>
+        <div class="muscle-buttons" role="group" aria-label="七块肌肉">
+          <button data-which="mr">内直肌</button><button data-which="lr">外直肌</button><button data-which="sr">上直肌</button>
+          <button data-which="ir">下直肌</button><button data-which="so">上斜肌</button><button data-which="io">下斜肌</button>
+          <button data-which="lp">上睑提肌</button>
+        </div>
+      </section>
+      <div class="tip" aria-live="polite"><strong id="eye-title"></strong><p id="eye-desc"></p></div>
+    </div>
+    <div class="eye-maps">
+      <div class="maps-row">
+        <div class="muscle-map" data-map="R" role="group" aria-label="右眼肌肉"><div class="map-labels"><span></span><button class="ename " data-short="sr" title="右眼上直肌" aria-label="单独演示右眼上直肌"><span class="longname">上直肌</span><span class="shortname">SR</span></button><button class="ename " data-short="so" title="右眼上斜肌" aria-label="单独演示右眼上斜肌"><span class="longname">上斜肌</span><span class="shortname">SO</span></button></div><svg viewBox="0 0 330 210" aria-label="右眼眼外肌正面示意图" role="img"><g transform="translate(330 0) scale(-1 1)">
+          
+          <g class="en-geo">
+            <path d="M61 57 Q62 16 119 12 M212 12 Q265 20 272 57 M62 153 Q69 190 116 196 M215 196 Q260 190 270 151" class="en-call" opacity=".25"/>
+            <circle cx="165" cy="105" r="78" fill="url(#en7-ball)" stroke="var(--bone)" stroke-width="1.5"/>
+            <path d="M108 78 Q117 77 121 85 L129 86 M120 84 L119 78 M204 132 Q212 124 221 127 M218 127 L223 120 M137 159 Q143 147 140 142 M147 146 L141 148" stroke="var(--red)" stroke-opacity=".19" fill="none" stroke-width=".85"/>
+            <g class="en-mus cursor-interaction" data-part="so">
+              <path d="M117 26 Q92 11 72 24 Q62 30 78 39 Q114 58 153 52 Q197 46 223 72" stroke="transparent" fill="none" stroke-width="25"/>
+              <path d="M125 18 Q94 13 72 22 L77 31 Q100 26 123 35Z" class="en-outline"/>
+              <path d="M120 22 Q93 17 75 26 M119 28 Q93 21 77 28" class="en-groove"/>
+              <path d="M77 22 C60 24 61 38 83 45 Q113 57 149 52 Q193 46 220 70 L208 48 Q191 33 161 39 Q116 48 85 37 Q67 31 80 29Z" class="en-outline"/>
+              <path d="M80 26 Q58 30 84 40 Q110 52 153 46 Q190 40 214 59" fill="none" stroke="var(--sclera)" stroke-opacity=".5" stroke-width="3.8"/>
+              <path d="M80 14 C63 13 55 33 65 43 L72 39 C66 28 73 21 81 22Z" fill="var(--faint)" stroke="var(--guide)" stroke-width="1.1"/>
+              <path d="M55 0 L55 12 L86 22" class="en-call"/>
+              <circle cx="86" cy="22" r="2.7" class="en-pin"/>
+            </g>
+            <g class="en-mus cursor-interaction" data-part="sr">
+              <use href="#en7-rect-tissue"/>
+              <path class="en-call" d="M165 0 V19"/><circle class="en-pin" cx="165" cy="19" r="2.7"/>
+            </g>
+            <g class="en-mus cursor-interaction" data-part="mr">
+              <use href="#en7-rect-tissue" transform="rotate(-90 165 105)"/>
+              <path class="en-call" d="M55 105 H88"/><circle class="en-pin" cx="88" cy="105" r="2.7"/>
+            </g>
+            <g class="en-mus cursor-interaction" data-part="lr">
+              <use href="#en7-rect-tissue" transform="rotate(90 165 105)"/>
+              <path class="en-call" d="M275 105 H242"/><circle class="en-pin" cx="242" cy="105" r="2.7"/>
+            </g>
+            <g class="en-mus cursor-interaction" data-part="ir">
+              <use href="#en7-rect-tissue" transform="rotate(180 165 105)"/>
+              <path class="en-call" d="M165 210 V191"/><circle class="en-pin" cx="165" cy="191" r="2.7"/>
+            </g>
+            <g class="en-mus cursor-interaction" data-part="io">
+              <path d="M84 178 Q135 163 170 177 C197 187 230 161 245 133" fill="none" stroke="transparent" stroke-width="25"/>
+              <path d="M84 169 Q119 157 151 169 C191 183 218 154 232 131 Q237 132 241 124 C238 169 200 197 160 185 Q115 169 87 181 Z" class="en-outline"/>
+              <path class="en-groove" d="M88 171 Q115 161 151 172 C191 186 220 160 233 134 M88 175 Q115 164 157 177 C197 188 224 161 236 133 M90 178 Q117 168 157 181 C196 194 228 166 239 130"/>
+              <path d="M84 169 L102 165 L105 177 L87 181 Z" fill="var(--sclera)" opacity=".38"/>
+              <path class="en-call" d="M275 210 L275 183 L217 163"/><circle class="en-pin" cx="217" cy="163" r="2.7"/>
+            </g>
+            <g class="en-orb">
+              <use href="#en7-iris" class="en-rotation"/><use href="#en7-shine" class="en-glint"/>
+            </g>
+          </g>
+        </g></svg><button class="ename edge left" data-short="lr" title="右眼外直肌" aria-label="单独演示右眼外直肌"><span class="longname">外直肌</span><span class="shortname">LR</span></button><button class="ename edge right" data-short="mr" title="右眼内直肌" aria-label="单独演示右眼内直肌"><span class="longname">内直肌</span><span class="shortname">MR</span></button><div class="map-labels"><button class="ename " data-short="io" title="右眼下斜肌" aria-label="单独演示右眼下斜肌"><span class="longname">下斜肌</span><span class="shortname">IO</span></button><button class="ename " data-short="ir" title="右眼下直肌" aria-label="单独演示右眼下直肌"><span class="longname">下直肌</span><span class="shortname">IR</span></button><span></span></div></div>
+        <div class="muscle-map" data-map="L" role="group" aria-label="左眼肌肉"><div class="map-labels"><button class="ename " data-short="so" title="左眼上斜肌" aria-label="单独演示左眼上斜肌"><span class="longname">上斜肌</span><span class="shortname">SO</span></button><button class="ename " data-short="sr" title="左眼上直肌" aria-label="单独演示左眼上直肌"><span class="longname">上直肌</span><span class="shortname">SR</span></button><span></span></div><svg viewBox="0 0 330 210" aria-label="左眼眼外肌正面示意图" role="img">
+          
+          <g class="en-geo">
+            <path d="M61 57 Q62 16 119 12 M212 12 Q265 20 272 57 M62 153 Q69 190 116 196 M215 196 Q260 190 270 151" class="en-call" opacity=".25"/>
+            <circle cx="165" cy="105" r="78" fill="url(#en7-ball)" stroke="var(--bone)" stroke-width="1.5"/>
+            <path d="M108 78 Q117 77 121 85 L129 86 M120 84 L119 78 M204 132 Q212 124 221 127 M218 127 L223 120 M137 159 Q143 147 140 142 M147 146 L141 148" stroke="var(--red)" stroke-opacity=".19" fill="none" stroke-width=".85"/>
+            <g class="en-mus cursor-interaction" data-part="so">
+              <path d="M117 26 Q92 11 72 24 Q62 30 78 39 Q114 58 153 52 Q197 46 223 72" stroke="transparent" fill="none" stroke-width="25"/>
+              <path d="M125 18 Q94 13 72 22 L77 31 Q100 26 123 35Z" class="en-outline"/>
+              <path d="M120 22 Q93 17 75 26 M119 28 Q93 21 77 28" class="en-groove"/>
+              <path d="M77 22 C60 24 61 38 83 45 Q113 57 149 52 Q193 46 220 70 L208 48 Q191 33 161 39 Q116 48 85 37 Q67 31 80 29Z" class="en-outline"/>
+              <path d="M80 26 Q58 30 84 40 Q110 52 153 46 Q190 40 214 59" fill="none" stroke="var(--sclera)" stroke-opacity=".5" stroke-width="3.8"/>
+              <path d="M80 14 C63 13 55 33 65 43 L72 39 C66 28 73 21 81 22Z" fill="var(--faint)" stroke="var(--guide)" stroke-width="1.1"/>
+              <path d="M55 0 L55 12 L86 22" class="en-call"/>
+              <circle cx="86" cy="22" r="2.7" class="en-pin"/>
+            </g>
+            <g class="en-mus cursor-interaction" data-part="sr">
+              <use href="#en7-rect-tissue"/>
+              <path class="en-call" d="M165 0 V19"/><circle class="en-pin" cx="165" cy="19" r="2.7"/>
+            </g>
+            <g class="en-mus cursor-interaction" data-part="mr">
+              <use href="#en7-rect-tissue" transform="rotate(-90 165 105)"/>
+              <path class="en-call" d="M55 105 H88"/><circle class="en-pin" cx="88" cy="105" r="2.7"/>
+            </g>
+            <g class="en-mus cursor-interaction" data-part="lr">
+              <use href="#en7-rect-tissue" transform="rotate(90 165 105)"/>
+              <path class="en-call" d="M275 105 H242"/><circle class="en-pin" cx="242" cy="105" r="2.7"/>
+            </g>
+            <g class="en-mus cursor-interaction" data-part="ir">
+              <use href="#en7-rect-tissue" transform="rotate(180 165 105)"/>
+              <path class="en-call" d="M165 210 V191"/><circle class="en-pin" cx="165" cy="191" r="2.7"/>
+            </g>
+            <g class="en-mus cursor-interaction" data-part="io">
+              <path d="M84 178 Q135 163 170 177 C197 187 230 161 245 133" fill="none" stroke="transparent" stroke-width="25"/>
+              <path d="M84 169 Q119 157 151 169 C191 183 218 154 232 131 Q237 132 241 124 C238 169 200 197 160 185 Q115 169 87 181 Z" class="en-outline"/>
+              <path class="en-groove" d="M88 171 Q115 161 151 172 C191 186 220 160 233 134 M88 175 Q115 164 157 177 C197 188 224 161 236 133 M90 178 Q117 168 157 181 C196 194 228 166 239 130"/>
+              <path d="M84 169 L102 165 L105 177 L87 181 Z" fill="var(--sclera)" opacity=".38"/>
+              <path class="en-call" d="M275 210 L275 183 L217 163"/><circle class="en-pin" cx="217" cy="163" r="2.7"/>
+            </g>
+            <g class="en-orb">
+              <use href="#en7-iris" class="en-rotation"/><use href="#en7-shine" class="en-glint"/>
+            </g>
+          </g>
+        </svg><button class="ename edge left" data-short="mr" title="左眼内直肌" aria-label="单独演示左眼内直肌"><span class="longname">内直肌</span><span class="shortname">MR</span></button><button class="ename edge right" data-short="lr" title="左眼外直肌" aria-label="单独演示左眼外直肌"><span class="longname">外直肌</span><span class="shortname">LR</span></button><div class="map-labels"><span></span><button class="ename " data-short="ir" title="左眼下直肌" aria-label="单独演示左眼下直肌"><span class="longname">下直肌</span><span class="shortname">IR</span></button><button class="ename " data-short="io" title="左眼下斜肌" aria-label="单独演示左眼下斜肌"><span class="longname">下斜肌</span><span class="shortname">IO</span></button></div></div>
+      </div>
+      <div class="eye-lid" hidden><div><b>眼眶侧面</b><p class="sub">上睑提肌在上直肌上方，向前连到上眼皮。</p></div><svg viewBox="0 0 242 101" class="en-art en-cut" role="img" aria-label="眼眶侧面，前方在左。上睑提肌在上直肌上方，向前连到上眼皮。">
+          <g class="en-geo">
+            <path d="M25 4 C42 18 93 -17 231 40 L228 47 Q123 7 69 16 Q36 19 28 32Z" fill="var(--faint)" stroke="var(--bone)"/>
+            <path d="M117 74 C148 60 184 73 230 56 L231 65 C188 83 146 71 115 83Z" fill="var(--faint)" stroke="var(--bone)"/>
+            <path d="M36 99 Q21 66 48 44 C75 21 134 39 126 98" stroke="var(--bone)" fill="url(#en7-ball)" stroke-width="1"/>
+            <path d="M37 60 Q16 78 36 97 L41 79Z" fill="var(--shadow)" stroke="var(--guide)" stroke-width="1"/>
+            <ellipse cx="43" cy="78" rx="4.1" ry="17" fill="var(--iris)" stroke="var(--deep)"/>
+            <ellipse cx="41" cy="78" rx="2.5" ry="8" fill="var(--deep)"/>
+            <path d="M33 89 Q26 86 23 90 L30 99 L40 99Z" fill="var(--skin)" stroke="var(--skin-line)" stroke-width="1"/>
+            <g class="en-mus cursor-interaction" data-part="sr">
+              <path d="M52 42 Q85 14 224 49 L225 54 Q139 43 103 39 Q77 31 53 44Z" class="en-outline"/>
+              <path d="M63 38 Q96 23 212 49" class="en-groove"/>
+            </g>
+            <g class="en-mus cursor-interaction" data-part="lp">
+              <path class="en-sidelid" fill="var(--skin)" stroke="var(--skin-line)" stroke-width="1"/>
+              <path class="en-sideband en-outline"/>
+              <path class="en-sidefiber en-groove"/>
+              <path class="en-call" d="M1 57 H9 L11 29 L67 24"/>
+              <circle cx="67" cy="24" r="2.6" class="en-pin"/>
+            </g>
+          </g>
+        </svg></div>
+      <p class="tiny"><span class="dot"></span>蓝色标出当前观察的肌肉。<span class="dot yellow"></span>黄线标记虹膜原来的正上方。</p>
+    </div>
+  </div>
+  <div class="eye-lesson" id="eye-lesson"></div>
+</section>
+
+  <div class="footline">
+    <span>眼位与转动幅度为教学示意。手机小图用英文缩写，可点按查看肌肉名称。</span>
+    <details><summary>参考资料</summary><a href="https://eyewiki.aao.org/Sensory_and_Motor_Testing" target="_blank" rel="noreferrer">EyeWiki · Diagnostic positions of gaze</a><a href="https://www.ncbi.nlm.nih.gov/books/NBK573075/table/article-133080.table1/" target="_blank" rel="noreferrer">NCBI · Extraocular muscle actions</a></details>
+  </div>
+</main>
+<footer class="site-footer">
+        说明：内容仅供参考，请自行确认其准确性和可靠性。<br>
+        如有疑问请发送邮件至<a href="mailto:service@wzbiotech.cn">service@wzbiotech.cn</a><br>
+        &copy;上海玟喆生物科技有限公司<br>
+        地址：上海市青浦区公园路348号7层
+    </footer>
+</body>
+</html>

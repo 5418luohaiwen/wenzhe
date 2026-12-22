@@ -1,0 +1,58 @@
+/* 仅在解剖工具页使用。图形由各页面的 SVG 和对应的 JS 绘制。 */
+.wz-anatomy {
+  --ink:#302f2d; --sub:#6e6a64; --pen:#8b6f4e; --tint:#f7f0e7; --rule:#e9e4dc;
+  --blue:#188ed6; --sea:#087e7a; --violet:#7951bf; --accent:#926841;
+  color:var(--ink); font: 16px/1.55 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  margin:0 auto;width:100%;max-width:1100px;padding:clamp(18px,3.2vw,44px) clamp(12px,3vw,32px) 32px;
+  -webkit-user-select:text;user-select:text; flex:1;
+}
+.wz-anatomy *, .wz-anatomy *::before, .wz-anatomy *::after { box-sizing:border-box; }
+.wz-anatomy [hidden]{display:none!important}
+.wz-anatomy :is(h1,h2,h3,p,figure,ul){padding:0;margin:0}
+.wz-anatomy .page-title {display:flex;align-items:end;flex-wrap:wrap;column-gap:15px;row-gap:3px;margin:0 0 21px}
+.wz-anatomy h1 {font-size:clamp(25px,3.15vw,35px);font-weight:650;line-height:1.32;letter-spacing:.01em}
+.wz-anatomy .page-title .en {color:#896e54;font-size:16px;line-height:1.75;font-weight:450}
+.wz-anatomy button,.wz-anatomy select {
+  appearance:none; -webkit-appearance:none; min-width:0;border:1px solid var(--rule);border-radius:11px;
+  background:#fff; color:var(--ink); font:inherit; font-size:14px; font-weight:500; line-height:1.4;
+  padding:8px 12px; min-height:41px;cursor:pointer;touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent; transition:color .14s, background-color .14s, border-color .14s;
+}
+.wz-anatomy button:disabled{opacity:.45;cursor:default}
+.wz-anatomy button[aria-pressed="true"],.wz-anatomy .solid {background:var(--pen);color:#fff;border-color:var(--pen)}
+.wz-anatomy :is(button,select,input,summary,a):focus-visible {outline:3px solid #eab46a;outline-offset:2px}
+.wz-anatomy select {font-size:15px; padding-right:32px;max-width:100%;
+  background:linear-gradient(45deg,transparent 50%,#756e65 50%) calc(100% - 17px) 52%/5px 5px no-repeat,
+   linear-gradient(135deg,#756e65 50%,transparent 50%) calc(100% - 12px) 52%/5px 5px no-repeat,#fff}
+.wz-anatomy .panel {background:white;box-shadow:0 0 0 1px #efe8df,0 12px 33px #5b47350e;
+  border-radius:21px; overflow:hidden; padding:clamp(14px,2.7vw,28px)}
+.wz-anatomy .bar {display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.wz-anatomy .switch {display:flex;align-items:stretch;gap:3px;padding:4px;background:#f4f2ee;border-radius:14px}
+.wz-anatomy .switch button {background:transparent;border-color:transparent;font-weight:550;flex:auto;padding:7px 15px;min-height:38px;color:#6e655c}
+.wz-anatomy .switch button[aria-pressed=true] {border-color:var(--pen);color:white;background:var(--pen);box-shadow:0 2px 3px #5b473524}
+.wz-anatomy .sub {font-size:13px;color:var(--sub);line-height:1.6}
+.wz-anatomy .tiny {font-size:12px;line-height:1.55;color:var(--sub);font-weight:400}
+.wz-anatomy .label {font-size:14px;font-weight:650;color:var(--ink)}
+.wz-anatomy .footline {margin:17px 2px 0;display:flex;align-items:start;gap:12px;justify-content:space-between;flex-wrap:wrap;font-size:13px;line-height:1.65;color:var(--sub)}
+.wz-anatomy .footline a {color:#745b3e;text-decoration:underline;text-underline-offset:3px}
+.wz-anatomy details summary{cursor:pointer;color:#766049}
+.wz-anatomy details a{display:block;margin:5px 0}
+.wz-anatomy svg{display:block;max-width:100%;overflow:visible}
+.wz-anatomy .tip {background:#f8f6f2;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.65}
+.wz-anatomy .tip strong{color:var(--pen)}
+@media(hover:hover) {
+ .wz-anatomy button:hover:not([aria-pressed=true],:disabled,.solid) {color:#745b3e;border-color:#d3bfa6;background:#faf5ee}
+ .wz-anatomy button:is([aria-pressed=true],.solid):hover{filter:brightness(.92)}
+}
+@media(max-width:650px){
+ .wz-anatomy .page-title{display:block;margin-bottom:14px}
+ .wz-anatomy .page-title .en{font-size:14px}
+ .wz-anatomy .panel{border-radius:15px}
+ .wz-anatomy .switch{flex:1;white-space:nowrap}
+ .wz-anatomy .switch button{padding:7px 6px}
+ .wz-anatomy .footline{display:block}
+ .wz-anatomy details{margin-top:6px}
+ .wz-anatomy select{font-size:16px}
+}
+@media(max-width:365px){.wz-anatomy{padding-left:8px;padding-right:8px}.wz-anatomy .panel{padding:11px}.wz-anatomy .switch button{font-size:13px;padding:6px 4px}}
+@media(prefers-reduced-motion:reduce){.wz-anatomy *{transition:none!important}}
