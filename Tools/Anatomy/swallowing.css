@@ -34,7 +34,7 @@
 #ep41 #locate {min-width:0;flex:1;max-width:320px}
 #ep41 select{display:block;width:100%}
 #ep41 .sw-player {display:flex;align-items:center;gap:12px;margin:16px 0 10px}
-#ep41 #speed {font-size:14px;width:109px;padding-left:9px}
+#ep41 #speed {font-size:14px;width:132px;padding-left:9px}
 #ep41 #clock {width:100%;flex:1;min-width:30px;cursor:pointer;accent-color:var(--pen);height:36px;margin:0;touch-action:pan-y}
 #ep41 #play,#ep41 #restart{flex:none;padding:7px 16px}
 #ep41 #phases{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:2px 0 14px}
@@ -43,16 +43,20 @@
 .sw-state{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;color:#493e33;line-height:1.6;font-size:15px;margin:10px 0 19px}
 #route-key{display:inline-block;align-self:baseline;background:var(--stream);height:10px;width:10px;border-radius:50%}
 #stage-label{font-weight:650}
-#stage-text{font-size:14px}
+#stage-label .en-line{display:inline;margin-left:8px;font-size:14px}
+#stage-text{font-size:14px;flex-basis:100%}
 #ep41 .sw-layout{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(0,1fr);gap:clamp(10px,2vw,25px);align-items:center;}
 #ep41 figure {min-width:0}
 #ep41 figcaption{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:13px;color:var(--sub)}
+#ep41 figcaption small{display:block;font-size:12px;font-weight:400;color:#7b6e62;line-height:1.35}
+#ep41 .detail figcaption{text-align:left;align-items:start}
+#ep41 .detail figcaption span{text-align:right}
 #ep41 figcaption b{font-size:14px;font-weight:650;color:#3c3632}
 #ep41 .sagittal figcaption {padding:0 12px 6px}
 #ep41 .detail-pair {display:grid;gap:13px}
 #ep41 .detail {background:#faf8f5;border:1px solid #f2ece5;min-width:0;padding:12px 14px 10px;border-radius:16px;text-align:center}
 #ep41 .detail svg {width:100%;margin:0 auto;max-height:232px}
-#ep41 .detail p{color:#64564d;font-size:13px;line-height:1.45;margin:1px 0 2px}
+#ep41 .detail p{color:#64564d;font-size:13px;line-height:1.45;margin:1px 0 2px;min-height:57px}
 #ep41 .sideview {width:100%;display:block;overflow:hidden;max-height:635px;margin:auto}
 #ep41 .sideview text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
 #ep41 .sideview [data-point]{cursor:pointer}
@@ -87,14 +91,14 @@
 }
 @media(max-width:540px){
  #ep41 .sideview .name-zh {font-size:19.2px}
- #ep41 .sideview .name-en{display:none}
+ #ep41 .sideview .name-en{font-size:16.5px}
  #ep41 #phases button{font-size:12px;white-space:nowrap;padding:3px 0;border-radius:7px}
  #ep41 #phases{gap:3px}
- #ep41 .detail figcaption{justify-content:center}
+ #ep41 .detail figcaption{justify-content:center;text-align:center}
  #ep41 .detail figcaption span{display:none}
  #ep41 .detail p{font-size:12px}
  #ep41 .detail {padding:8px 4px}
- #ep41 #speed{font-size:13px;width:94px;padding-left:6px}
+ #ep41 #speed{font-size:13px;width:116px;padding-left:6px}
  #ep41 .ep-sk-labels text{font-size:13px}
  #ep41 .ep-sk-labels .ep-en{font-size:11px}
  #ep41 .ep-sk-labels text.ep-en{font-size:11px}
@@ -106,6 +110,12 @@
  #ep41 #phases button{font-size:11px}
 }
 @media(max-width:540px) {
- #ep41 #stage-text {min-height:2.9em}
- #ep41 .detail p {min-height:2.9em}
+ #ep41 #phases:not([hidden]) ~ .sw-state #stage-text {min-height:94px}
+ #ep41 .detail p {min-height:88px}
+}
+/* 手机上进度条单独占一行，方便拖动 */
+@media(max-width:540px) {
+ #ep41 .sw-player{flex-wrap:wrap;row-gap:2px}
+ #ep41 #clock{order:9;flex:1 0 100%}
+ #ep41 #speed{margin-left:auto}
 }

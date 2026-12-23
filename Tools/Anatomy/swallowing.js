@@ -29,6 +29,30 @@
   const write = (el, s) => {
     if (el.textContent !== s) el.textContent = s;
   };
+  // 中文在上，英文另起一行。动画逐帧调用，内容没变就不重写。
+  const bi = (el, zh, en, tag = 'span') => {
+    if (el.dataset.zh === zh && el.dataset.en === en) return;
+    el.dataset.zh = zh;
+    el.dataset.en = en;
+    el.textContent = zh;
+    const line = document.createElement(tag);
+    if (tag === 'span') line.className = 'en-line';
+    line.lang = 'en';
+    line.textContent = en;
+    el.append(line);
+  };
+  // 图上英文标注，竖线处可换行，行尾连字符只在换行时保留。
+  const whole = s => s.replace('-|', '').replace('|', ' ');
+  const lines = (el, parts, x, y, step) => {
+    const sig = parts.join('|') + x + ',' + y;
+    if (el.dataset.sig === sig) return;
+    el.dataset.sig = sig;
+    el.replaceChildren();
+    parts.forEach((s, i) => add(el, 'tspan', {
+      x,
+      y: y + i * step
+    }).textContent = s);
+  };
   const mix = (a, b, t) => a + (b - a) * t,
     clamp = t => Math.max(0, Math.min(t, 1));
   const ease = (t, a, b) => {
@@ -331,8 +355,8 @@
     path(one('.fold-tissue'), shape + ' Q' + (dx + 16) + ' 58 ' + (dx + 17) + ' 37Q' + (x * .48 + 23) + ' -32 3 -63Z');
     path(one('.fold-surround'), 'M0 -68 Q43 -75 72 -12 Q94 36 ' + (dx + 10) + ' 56 Q' + (23 + x * .42) + ' -32 0 -68');
     move(one('.joint'), dx, 0);
-    write(id('cord-caption'), p.voice ? '声带靠拢，气流使它们振动' : p.air ? inhale ? '声带分开，声门变宽' : '声带分开，空气可以通过' : g < .04 ? '两条声带靠拢，声门关闭' : g > .65 ? '声门开放' : '声门正在开合');
-    write(id('inlet-caption'), p.drink ? f > .76 ? '会厌翻下，水可沿两侧梨状隐窝通过' : f > .1 ? '会厌正在翻转' : '绿色为会厌，两侧为梨状隐窝' : '会厌立起，喉口开放');
+    bi(id('cord-caption'), ...(p.voice ? ['声带靠拢，气流使它们振动', 'Folds together; airflow makes them vibrate'] : p.air ? inhale ? ['声带分开，声门变宽', 'Folds apart; the glottis widens'] : ['声带分开，空气可以通过', 'Folds apart; air can pass'] : g < .04 ? ['两条声带靠拢，声门关闭', 'Folds together; the glottis is closed'] : g > .65 ? ['声门开放', 'The glottis is open'] : ['声门正在开合', 'The glottis is opening or closing']));
+    bi(id('inlet-caption'), ...(p.drink ? f > .76 ? ['会厌翻下，水可沿两侧梨状隐窝通过', 'Epiglottis folded down; water can pass through the piriform recesses'] : f > .1 ? ['会厌正在翻转', 'The epiglottis is tilting'] : ['绿色为会厌，两侧为梨状隐窝', 'Green: epiglottis; on each side: piriform recess'] : ['会厌立起，喉口开放', 'Epiglottis upright; the laryngeal inlet is open']));
   }
   function breath(p) {
     show(id('airpath'), !p.drink);
@@ -386,12 +410,12 @@
     ues: '食管上括约肌',
     hard: '硬腭'
   };
-  const labelData = [['np', 'Nasopharynx', 78, false], ['soft', 'Soft palate', 144, false], ['op', 'Oropharynx', 208, false], ['lp', 'Laryngopharynx', 280, false], ['ues', 'Upper esophageal', 448, false], ['oe', 'Esophagus', 549, false], ['nose', 'Nasal cavity', 72, true], ['hard', 'Hard palate', 132, true], ['mouth', 'Oral cavity', 197, true], ['tongue', 'Tongue', 257, true], ['ep', 'Epiglottis', 307, true], ['hyoid', 'Hyoid bone', 356, true], ['vc', 'Vocal folds', 405, true], ['la', 'Larynx', 454, true], ['tr', 'Trachea', 532, true]];
+  const labelData = [['np', 'Naso-|pharynx', 78, false], ['soft', 'Soft|palate', 144, false], ['op', 'Oro-|pharynx', 208, false], ['lp', 'Laryngo-|pharynx', 280, false], ['ues', 'UES', 448, false], ['oe', 'Esophagus', 549, false], ['nose', 'Nasal|cavity', 72, true], ['hard', 'Hard|palate', 132, true], ['mouth', 'Oral|cavity', 197, true], ['tongue', 'Tongue', 257, true], ['ep', 'Epiglottis', 307, true], ['hyoid', 'Hyoid bone', 356, true], ['vc', 'Vocal folds', 405, true], ['la', 'Larynx', 454, true], ['tr', 'Trachea', 532, true]];
   function createLabel(parent, key, en, right) {
     const g = add(parent, 'g', {
       'data-point': key,
       role: 'group',
-      'aria-label': captions[key]
+      'aria-label': captions[key] + ' ' + whole(en)
     });
     const line = add(g, 'path', {
       fill: 'none',
@@ -413,7 +437,6 @@
       'text-anchor': right ? 'start' : 'end',
       class: 'name-en'
     });
-    english.textContent = key === 'ues' ? 'UES' : en;
     g.addEventListener('click', () => {
       finder.value = finder.value === key ? '' : key;
       draw();
@@ -478,22 +501,25 @@
         cx: px,
         cy: py
       });
+      const parts = small ? en.split('|') : [whole(en)];
       attr(cn, {
         x,
-        y: y + (small ? 6 : -3)
+        y: y - (parts.length > 1 ? 10 : 3)
       });
-      attr(english, {
-        x,
-        y: y + 13
-      });
-      show(english, !small);
+      lines(english, parts, x, y + (small ? parts.length > 1 ? 8 : 15 : 13), 17);
       g.classList.toggle('chosen', key === finder.value);
     });
     const key = finder.value;
     show(id('target'), !!key);
     if (key) move(id('target'), ...coords[key], small ? 1.2 : 1);
-    const specific = key === 'glottis' ? ' · 声带之间的缝隙见声带俯视图。' : key === 'ues' ? ' · 吞咽时入口短暂开放。' : '';
-    write(id('locator-note'), key ? '已定位 ' + finder.selectedOptions[0].textContent + specific : '');
+    const specific = key === 'glottis' ? [' · 声带之间的缝隙见声带俯视图。', ' · See the gap between the folds in “Vocal folds from above”.'] : key === 'ues' ? [' · 吞咽时入口短暂开放。', ' · Opens briefly during a swallow.'] : ['', ''];
+    if (key) {
+      const [zh, en] = finder.selectedOptions[0].textContent.split(' · ');
+      bi(id('locator-note'), '已定位 ' + zh + specific[0], 'Located: ' + en + specific[1]);
+    } else {
+      write(id('locator-note'), '');
+      delete id('locator-note').dataset.zh;
+    }
   }
   // 喉骨架沿中线对称补全，文字独立排版。
   const bones = one('.ep-bones');
@@ -515,8 +541,8 @@
       viewBox: '0 0 ' + ww + ' 458'
     });
     move(one('.ep-sk'), pad, 0);
-    const L = [['会厌软骨', 'Epiglottic', 154, 52], ['楔状软骨', 'Cuneiform', 132, 158], ['小角软骨', 'Corniculate', 143, 201], ['杓状软骨', 'Arytenoid', 152, 242], ['环状软骨', 'Cricoid', 164, 313]];
-    const R = [['舌骨', 'Hyoid bone', 327, 83], ['喉口', 'Laryngeal inlet', 208, 148], ['甲状软骨', 'Thyroid', 305, 193], ['声带', 'Vocal folds', 218, 227], ['气管', 'Trachea', 266, 391]];
+    const L = [['会厌软骨', 'Epiglottic|cartilage', 154, 52], ['楔状软骨', 'Cuneiform|cartilage', 132, 158], ['小角软骨', 'Corniculate|cartilage', 143, 201], ['杓状软骨', 'Arytenoid|cartilage', 152, 242], ['环状软骨', 'Cricoid|cartilage', 164, 313]];
+    const R = [['舌骨', 'Hyoid bone', 327, 83], ['喉口', 'Laryngeal|inlet', 208, 148], ['甲状软骨', 'Thyroid|cartilage', 305, 193], ['声带', 'Vocal folds', 218, 227], ['气管', 'Trachea', 266, 391]];
     [L, R].forEach((a, i) => a.forEach(([cn, en, px, py], j) => {
       const x = i ? ww - pad - 22 : pad + 24,
         y = (i ? [29, 105, 205, 293, 391] : [38, 125, 203, 280, 384])[j];
@@ -539,30 +565,33 @@
       });
       add(q, 'text', {
         x,
-        y: y + (compact ? 5 : -3),
+        y: y - 3,
         style: 'font-size:' + (compact ? 19 : 15) + 'px'
       }).textContent = cn;
-      if (!compact) add(q, 'text', {
-        x,
-        y: y + 14,
-        class: 'ep-en'
-      }).textContent = en;
+      lines(add(q, 'text', {
+        class: 'ep-en',
+        style: 'font-size:' + (compact ? 16 : 12.4) + 'px'
+      }), en.split('|'), x, y + (compact ? 15 : 13), compact ? 17 : 14);
     }));
   }
   const stageNames = ['含住一口水', '舌把水向后送', '保护气道', '水绕过喉口', '水进入食管', '呼吸恢复'];
   const events = ['水位于舌面与硬腭之间，喉口开放。', '舌面从前向后抬高，软腭也开始升起。', '软腭封住鼻咽，喉向前上方移动，声带靠拢，吞咽时呼吸短暂停顿。', '会厌向后下方翻转，水从受保护的喉口旁经过。', '食管入口短暂开放，水向下移动，经过的食管壁逐渐合拢。', '会厌回立，喉回落，声带分开。'];
+  const stageNamesEn = ['Holding a sip of water', 'The tongue pushes water back', 'Protecting the airway', 'Water passes the laryngeal inlet', 'Water enters the esophagus', 'Breathing resumes'];
+  const eventsEn = ['Water sits between the tongue and the hard palate. The laryngeal inlet is open.', 'The tongue rises from front to back, and the soft palate starts to lift.', 'The soft palate seals off the nasopharynx, the larynx moves up and forward, and the vocal folds close. Breathing pauses briefly.', 'The epiglottis tilts back and down, and water passes beside the protected laryngeal inlet.', 'The entrance to the esophagus opens briefly. Water moves down, and the wall closes behind it.', 'The epiglottis stands up again, the larynx drops back, and the vocal folds part.'];
   function stateText(p) {
     const phase = [.132, .31, .447, .628, .86, 1.1].findIndex(v => t < v);
     for (const [i, b] of all('[data-phase]').entries()) attr(b, {
       'aria-pressed': String(phase === i)
     });
     const word = p.drink ? stageNames[phase] : p.voice ? '发“啊”音' : (p.nose ? '经鼻' : '经口') + (inhale ? '吸气' : '呼气');
+    const wordEn = p.drink ? stageNamesEn[phase] : p.voice ? 'Saying “ah”' : (inhale ? 'Inhaling' : 'Exhaling') + ' through the ' + (p.nose ? 'nose' : 'mouth');
+    const msgEn = p.drink ? eventsEn[phase] : p.voice ? 'Air from the lungs flows up through the closed vocal folds and makes them vibrate quickly. The sound leaves through the mouth.' : inhale ? (p.nose ? 'Nasal cavity → nasopharynx → oropharynx' : 'Oral cavity → oropharynx') + ' → laryngopharynx → larynx → trachea → lungs' : 'Lungs → trachea → larynx → laryngopharynx → oropharynx → ' + (p.nose ? 'nasopharynx → nasal cavity' : 'oral cavity');
     let msg = p.drink ? events[phase] : p.voice ? '气流从肺部向上穿过靠拢的声带，使它们快速振动，声音经口传出。' : inhale ? (p.nose ? '鼻腔 → 鼻咽 → 口咽' : '口腔 → 口咽') + ' → 喉咽 → 喉 → 气管 → 肺' : '肺 → 气管 → 喉 → 喉咽 → 口咽 → ' + (p.nose ? '鼻咽 → 鼻腔' : '口腔');
-    write(id('stage-label'), word);
-    write(id('stage-text'), msg);
-    write(id('sw-lesson'), p.drink ? '蓝色代表水。看侧面，水沿气管后方进入食管。再看喉口俯视图，两个标点指向喉口两侧的沟（梨状隐窝），水可以从这里绕过喉口。两侧水量不一定相等。' : p.voice ? '发声时，声带靠近中线，呼出的气流使声带不断开合。这里把振动大幅放慢，方便看清声门缝隙变化。' : '观察气管前方的一列软骨环，再看后方平时扁平的食管。这里分别演示经鼻或经口的主要气流路线。');
+    bi(id('stage-label'), word, wordEn);
+    bi(id('stage-text'), msg, msgEn);
+    bi(id('sw-lesson'), p.drink ? '蓝色代表水。看侧面，水沿气管后方进入食管。再看喉口俯视图，两个标点指向喉口两侧的沟（梨状隐窝），水可以从这里绕过喉口。两侧水量不一定相等。' : p.voice ? '发声时，声带靠近中线，呼出的气流使声带不断开合。这里把振动大幅放慢，方便看清声门缝隙变化。' : '观察气管前方的一列软骨环，再看后方平时扁平的食管。这里分别演示经鼻或经口的主要气流路线。', p.drink ? 'Blue is water. In the side view, water runs behind the trachea into the esophagus. In the view from above, the two markers point to the grooves on each side of the laryngeal inlet (piriform recesses), where water can go around it. The amount on each side is not always equal.' : p.voice ? 'During speech, the vocal folds move close to the midline and exhaled air keeps opening and closing them. The vibration is greatly slowed here so the changing gap is easy to see.' : 'Look at the row of cartilage rings along the front of the trachea, then at the esophagus behind it, which is normally flat. This shows the main airflow route through the nose or the mouth.');
     clock.value = Math.round(t * 1000);
-    clock.setAttribute('aria-valuetext', Math.round(t * 100) + '% · ' + word);
+    clock.setAttribute('aria-valuetext', Math.round(t * 100) + '% · ' + word + ' ' + wordEn);
   }
   function draw() {
     if (mode === 'atlas') return;
@@ -579,7 +608,12 @@
   }
   function labelPlay() {
     const next = playing ? '暂停' : t >= .999 ? '重播' : hasPlayed ? '继续' : '播放';
-    write(play, next);
+    bi(play, next, {
+      暂停: 'Pause',
+      重播: 'Replay',
+      继续: 'Resume',
+      播放: 'Play'
+    }[next], 'small');
     play.setAttribute('aria-label', !playing && !hasPlayed ? '从头播放' : next);
   }
   function stop() {

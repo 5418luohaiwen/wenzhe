@@ -9,6 +9,19 @@
   const one = (s, el = root) => el.querySelector(s);
   const all = (s, el = root) => [...el.querySelectorAll(s)];
   const press = (query, match) => all(query).forEach(b => b.setAttribute('aria-pressed', String(match(b))));
+  // 中文在上，英文另起一行。内容没变就不重写。
+  const bi = (el, zh, en) => {
+    if (el.dataset.zh === zh && el.dataset.en === en) return;
+    el.dataset.zh = zh;
+    el.dataset.en = en;
+    el.textContent = zh;
+    if (!en) return;
+    const line = document.createElement('span');
+    line.className = 'en-line';
+    line.lang = 'en';
+    line.textContent = en;
+    el.append(line);
+  };
   const sideName = {
     R: '右眼',
     L: '左眼',
@@ -30,6 +43,21 @@
     io: ['III', '下斜肌', 'Inferior oblique', '黄线向耳侧倾，眼球向上、略偏耳侧。', [6, -12, 24, 0]],
     lp: ['III', '上睑提肌', 'Levator palpebrae superioris', '上眼皮抬起，眼球保持平视。', [0, 0, 0, 1]]
   };
+  const actionEn = {
+    mr: 'Turns the eye toward the nose (adduction).',
+    lr: 'Turns the eye toward the ear (abduction).',
+    sr: 'Mainly turns the eye up and slightly toward the nose; the yellow line tilts toward the nose (intorsion).',
+    ir: 'Mainly turns the eye down and slightly toward the nose; the yellow line tilts toward the ear (extorsion).',
+    so: 'The yellow line tilts toward the nose (intorsion); the eye turns down and slightly toward the ear.',
+    io: 'The yellow line tilts toward the ear (extorsion); the eye turns up and slightly toward the ear.',
+    lp: 'Lifts the upper eyelid while the eye keeps looking straight ahead.'
+  };
+  const nerveEn = {
+    III: 'oculomotor nerve',
+    IV: 'trochlear nerve',
+    VI: 'abducens nerve'
+  };
+  const lower = k => ms[k][2].toLowerCase();
   const keys = Object.keys(ms),
     center = [0, 0, 0, 0],
     rad = Math.PI / 180;
@@ -226,8 +254,11 @@
       oblique = gy < 0 ? 'io' : 'so';
     const main = gy === 0 ? gx === 0 ? [] : [horiz] : gx === 0 ? [straight, oblique] : [h > 0 ? straight : oblique];
     const task = gy && gx ? (h > 0 ? '先朝耳侧，再' : '先朝鼻侧，再') + (gy < 0 ? '向上' : '向下') : gx ? h > 0 ? '转向耳朵' : '转向鼻子' : gy ? gy < 0 ? '共同上转' : '共同下转' : '正视前方';
+    const up = gy < 0 ? 'up' : 'down';
+    const taskEn = gy && gx ? 'Toward the ' + (h > 0 ? 'ear' : 'nose') + ', then ' + up : gx ? 'Toward the ' + (h > 0 ? 'ear' : 'nose') : gy ? 'Working together: ' + up : 'Looking straight ahead';
     return {
       main,
+      taskEn,
       pose: [h * 20, gy * 15, 0, 0],
       task
     };
@@ -244,9 +275,20 @@
       lr: '朝耳侧',
       lp: '只抬上眼皮'
     };
+    const descriptionEn = {
+      so: 'Down, slightly toward the ear',
+      io: 'Up, slightly toward the ear',
+      ir: 'Down, slightly toward the nose',
+      sr: 'Up, slightly toward the nose',
+      mr: 'Toward the nose',
+      lr: 'Toward the ear',
+      lp: 'Lifts the upper lid only'
+    };
+    const taskEn = !active ? 'For comparison' : key ? descriptionEn[key] : main.length + (main.length === 1 ? ' muscle' : ' muscles');
     const task = !active ? '作为对照' : key ? description[key] : 'CN ' + cn + ' · ' + main.length + ' 块';
     return {
       main,
+      taskEn,
       pose: key && active ? ms[key][4] : center,
       task
     };
@@ -274,11 +316,14 @@
       target[s] = p.pose;
       const cell = one('#' + s.toLowerCase() + '-caption');
       const title = document.createElement('b'),
+        english = document.createElement('i'),
         note = document.createElement('small');
       const main = p.main;
       title.textContent = main.length > 2 ? '动眼神经' : main.length ? main.map(m => ms[m][1]).join(' + ') : '平视';
-      note.textContent = p.task + (main.length === 1 && (gaze || key) ? ' · ' + ms[main[0]][0] : '');
-      cell.replaceChildren(title, note);
+      english.lang = 'en';
+      english.textContent = main.length > 2 ? 'Oculomotor nerve' : main.length ? main.map(m => ms[m][2]).join(' + ') : 'Primary gaze';
+      bi(note, p.task + (main.length === 1 && (gaze || key) ? ' · ' + ms[main[0]][0] : ''), p.taskEn);
+      cell.replaceChildren(title, english, note);
       const map = one('[data-map="' + s + '"]');
       all('[data-part]', map).forEach(g => g.classList.toggle('en-lit', main.includes(g.dataset.part)));
       all('[data-short]', map).forEach(b => b.classList.toggle('lit', main.includes(b.dataset.short)));
@@ -286,31 +331,47 @@
     one('.en-cut [data-part="lp"]').classList.toggle('en-lit', !gaze && cn === 'III' && (!key || key === 'lp'));
     let title = '',
       desc = '',
-      lesson = '';
+      lesson = '',
+      titleEn = '',
+      descEn = '',
+      lessonEn = '';
     if (gaze) {
-      const name = one('[data-gaze][aria-pressed="true"]').textContent.trim().slice(1);
+      const name = one('[data-gaze][aria-pressed="true"] span').firstChild.textContent;
       title = gx || gy ? '本人' + (gx && gy ? '向' : '') + name + '看' : '从平视开始';
+      const upEn = gy < 0 ? 'up' : 'down',
+        sideEn = gx < 0 ? 'right' : 'left';
+      titleEn = gx || gy ? 'Looking ' + [gy && upEn, gx && sideEn].filter(Boolean).join(' and ') : 'Start from straight ahead';
       if (gx && gy) {
         desc = '先水平转，再' + (gy < 0 ? '抬眼' : '往下看') + '。朝耳侧的眼睛主要用' + ms[gy < 0 ? 'sr' : 'ir'][1] + '，朝鼻侧的眼睛主要用' + ms[gy < 0 ? 'io' : 'so'][1] + '。';
         lesson = '蓝色突出第二步的主要作用肌。两眼维持水平方向时，内直肌和外直肌也在参与。左、右眼的合力让视线落在同一个方向。';
+        descEn = 'The eyes turn sideways first, then ' + upEn + '. The eye turned toward the ear mainly uses the ' + lower(gy < 0 ? 'sr' : 'ir') + '; the eye turned toward the nose mainly uses the ' + lower(gy < 0 ? 'io' : 'so') + '.';
+        lessonEn = 'Blue marks the main muscle for the second step. The medial and lateral recti also work to hold the eyes to the side. Together, the muscles of both eyes keep the two lines of sight pointing the same way.';
       } else if (gx) {
         desc = (gx < 0 ? '右' : '左') + '眼的外直肌把眼球拉向耳朵，' + (gx < 0 ? '左' : '右') + '眼的内直肌把眼球拉向鼻子。两眼在画面中往同一边转。';
         lesson = '看正侧方时，一边由外展神经（VI）支配外直肌，另一边由动眼神经（III）支配内直肌。';
+        descEn = 'The lateral rectus of the ' + sideEn + ' eye pulls it toward the ear, and the medial rectus of the ' + (gx < 0 ? 'left' : 'right') + ' eye pulls it toward the nose. On screen, both eyes turn the same way.';
+        lessonEn = 'When looking to the side, the abducens nerve (VI) drives the lateral rectus of one eye and the oculomotor nerve (III) drives the medial rectus of the other.';
       } else if (gy) {
         desc = '每只眼的' + (gy < 0 ? '上直肌和下斜肌一起把视线抬高' : '下直肌和上斜肌一起把视线压低') + '。两块肌肉的水平与旋转作用相互抵消。';
         lesson = '试试斜向按钮，观察朝鼻侧和朝耳侧的眼睛分别由哪块肌肉主导上下运动。';
+        descEn = 'In each eye, the ' + (gy < 0 ? 'superior rectus and inferior oblique together raise' : 'inferior rectus and superior oblique together lower') + ' the gaze. Their sideways and rotating effects cancel out.';
+        lessonEn = 'Try a diagonal button to see which muscle leads the up-and-down movement in the eye turned toward the nose and in the eye turned toward the ear.';
       } else {
         desc = '试试“右上”。看似相同的上转，左右眼用到的主要肌肉不同。';
         lesson = '点击图上的肌肉可单独观察它的作用。想对比两侧同名肌，切到“神经与单肌”后选“双侧同名肌”。';
+        descEn = 'Try “Up-right”. Both eyes look up together, but each eye relies on a different main muscle.';
+        lessonEn = 'Click a muscle in the picture to see its action alone. To compare the same muscle on both sides, switch to “Nerves & muscles” and choose “Both eyes”.';
       }
     } else {
       title = key ? ms[key][1] + ' · ' + ms[key][2] : 'CN ' + cn + ' · ' + nerve[cn];
       desc = key ? ms[key][3] + ' ' + nerve[cn].split(' · ')[0] + '（' + cn + '）支配。' : keys.filter(k => ms[k][0] === cn).map(k => ms[k][1]).join('、') + '。选一块肌肉看动作。';
       lesson = selectedSide === 'both' ? '双侧同名肌用于左右对比。两侧的“朝鼻子”和“朝耳朵”在画面上互为镜像。日常一起看同一目标时，请看“双眼配合”。' : '另一只眼保持平视作对照。单肌演示从平视位开始，方便观察某一块肌肉的作用。';
+      descEn = key ? actionEn[key] + ' Supplied by the ' + nerveEn[cn] + ' (CN ' + cn + ').' : keys.filter(k => ms[k][0] === cn).map((k, i) => i ? lower(k) : ms[k][2]).join(', ') + '. Choose a muscle to see its action.';
+      lessonEn = selectedSide === 'both' ? 'The same muscle is shown on both sides for comparison, so “toward the nose” and “toward the ear” are mirror images on screen. To see how the eyes follow one target in daily life, go to “Binocular gaze”.' : 'The other eye keeps looking straight ahead for comparison. Each demo starts from straight ahead, so the action of one muscle is easy to see.';
     }
-    one('#eye-title').textContent = title;
-    one('#eye-desc').textContent = desc;
-    one('#eye-lesson').textContent = lesson;
+    bi(one('#eye-title'), title, titleEn);
+    bi(one('#eye-desc'), desc, descEn);
+    bi(one('#eye-lesson'), lesson, lessonEn);
     transition(target, Boolean(gaze && gx && gy));
   }
   function selectMuscle(m, side) {

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>吞咽、呼吸与发声 · WZ Biotech</title>
+  <title>吞咽、呼吸与发声 Swallowing, Breathing &amp; Voice · WZ Biotech</title>
   <link rel="icon" href="../../favicon.ico">
   <link rel="stylesheet" href="../../inner-pages.css">
   <link rel="stylesheet" href="anatomy.css">
@@ -20,17 +20,17 @@
     </header>
 <main class="wz-anatomy">
   <div class="page-title"><h1>吞咽、呼吸与发声</h1><p class="en">Swallowing, Breathing &amp; Voice</p></div>
-  <noscript>请使用支持 JavaScript 的浏览器打开这个交互示意图。</noscript>
+  <noscript>请使用支持 JavaScript 的浏览器打开这个交互示意图。 Please enable JavaScript to use this interactive diagram.</noscript>
   <section id="ep41" class="panel" aria-label="咽喉动态解剖">
   <div class="bar">
     <div class="switch sw-modes" role="group" aria-label="选择活动">
-      <button data-action="drink" aria-pressed="true">喝水</button>
-      <button data-action="air" aria-pressed="false">呼吸</button>
-      <button data-action="voice" aria-pressed="false">发声</button>
-      <button data-action="atlas" aria-pressed="false">认结构</button>
+      <button data-action="drink" aria-pressed="true">喝水<small lang="en">Drink</small></button>
+      <button data-action="air" aria-pressed="false">呼吸<small lang="en">Breathe</small></button>
+      <button data-action="voice" aria-pressed="false">发声<small lang="en">Speak</small></button>
+      <button data-action="atlas" aria-pressed="false">认结构<small lang="en">Structures</small></button>
     </div>
     <div id="locate"><select class="form-select ep-find" aria-label="中英文结构定位">
-        <option value="">定位结构 · 中英对照</option>
+        <option value="">定位结构 · Find a structure</option>
         <optgroup label="口、鼻与咽 Pharynx">
           <option value="nose">鼻腔 · Nasal cavity</option>
           <option value="mouth">口腔 · Oral cavity</option>
@@ -41,7 +41,7 @@
           <option value="op">口咽 · Oropharynx</option>
           <option value="lp">喉咽 · Laryngopharynx</option>
           <option value="constrict">咽下缩肌 · Inferior constrictor</option>
-          <option value="ues">食管上括约肌 · UES</option>
+          <option value="ues">食管上括约肌 · Upper esophageal sphincter (UES)</option>
           <option value="oe">食管 · Esophagus</option>
         </optgroup>
         <optgroup label="喉与气道 Airway">
@@ -62,23 +62,23 @@
   </div>
   <div id="motion">
     <div class="resp-choices" id="resp" hidden>
-      <div role="group" aria-label="气流方向"><button id="out" aria-pressed="true">呼气</button><button id="in" aria-pressed="false">吸气</button></div>
-      <div role="group" aria-label="气流出口"><button id="nose" aria-pressed="true">经鼻</button><button id="mouth" aria-pressed="false">经口</button></div>
+      <div role="group" aria-label="气流方向"><button id="out" aria-pressed="true">呼气<small lang="en">Exhale</small></button><button id="in" aria-pressed="false">吸气<small lang="en">Inhale</small></button></div>
+      <div role="group" aria-label="气流出口"><button id="nose" aria-pressed="true">经鼻<small lang="en">Nose</small></button><button id="mouth" aria-pressed="false">经口<small lang="en">Mouth</small></button></div>
     </div>
     <div class="sw-player">
-      <button id="play" class="solid" aria-label="从头播放">播放</button>
+      <button id="play" class="solid" aria-label="从头播放">播放<small lang="en">Play</small></button>
       <input type="range" aria-label="动作进度" min="0" max="1000" value="545" id="clock">
-      <button id="restart" aria-label="从头重播">重播</button>
-      <select id="speed" aria-label="播放速度"><option value="1">常速演示</option><option value=".5">慢放 ½</option><option value=".25">慢放 ¼</option></select>
+      <button id="restart" aria-label="从头重播">重播<small lang="en">Replay</small></button>
+      <select id="speed" aria-label="播放速度"><option value="1">常速 Normal</option><option value=".5">慢放 Slow ½</option><option value=".25">慢放 Slow ¼</option></select>
     </div>
     <div id="phases" role="group" aria-label="选择吞咽阶段">
-      <button data-phase="50">含水</button><button data-phase="239">推送</button><button data-phase="386">护气道</button>
-      <button data-phase="545">绕喉口</button><button data-phase="708">进食管</button><button data-phase="978">复位</button>
+      <button data-phase="50">含水<small lang="en">Hold</small></button><button data-phase="239">推送<small lang="en">Push</small></button><button data-phase="386">护气道<small lang="en">Protect</small></button>
+      <button data-phase="545">绕喉口<small lang="en">Bypass</small></button><button data-phase="708">进食管<small lang="en">Enter</small></button><button data-phase="978">复位<small lang="en">Reset</small></button>
     </div>
     <div class="sw-state" aria-live="polite"><span id="route-key"></span><strong id="stage-label"></strong><span id="stage-text"></span></div>
     <div class="sw-layout">
       <figure class="sagittal">
-        <figcaption><span>后方</span><b>侧面剖视</b><span>前方</span></figcaption>
+        <figcaption><span>后方<small lang="en">Posterior</small></span><b>侧面剖视<small lang="en">Sagittal section</small></b><span>前方<small lang="en">Anterior</small></span></figcaption>
         <svg class="sideview" viewBox="0 0 615 610" role="img" aria-label="成人头颈部侧面剖视，面向右。气管在前，食管在后。水通过咽进入食管，空气经过喉通往气管。">
   <defs>
     <linearGradient id="skin" x1="0" y1="0" x2="1" y2=".4"><stop stop-color="#c7775c"/><stop offset=".3" stop-color="#f3ac89"/><stop offset=".72" stop-color="#fad0b3"/><stop offset="1" stop-color="#f8cfb0"/></linearGradient>
@@ -189,7 +189,7 @@
       </figure>
       <div class="detail-pair">
         <figure class="detail">
-          <figcaption><b>喉口俯视</b><span>入口处</span></figcaption>
+          <figcaption><b>喉口俯视<small lang="en">Laryngeal inlet from above</small></b><span>入口处<small lang="en">At the entrance</small></span></figcaption>
           <svg viewBox="0 0 270 210" role="img" aria-label="从上往下看，图上为舌根，图下为食管方向，吞咽时显示水绕过喉口两侧的一种走法。">
   <defs>
     <radialGradient id="recess"><stop stop-color="#481e1d"/><stop offset=".65" stop-color="#9a433b"/><stop offset=".93" stop-color="#b75e51"/><stop offset="1" stop-color="#edb292"/></radialGradient>
@@ -230,7 +230,7 @@
           <p id="inlet-caption"></p>
         </figure>
         <figure class="detail">
-          <figcaption><b>声带俯视</b><span>喉内深处</span></figcaption>
+          <figcaption><b>声带俯视<small lang="en">Vocal folds from above</small></b><span>喉内深处<small lang="en">Inside the larynx</small></span></figcaption>
           <svg viewBox="0 0 270 210" role="img" aria-label="单独看喉内声带。靠前的两端在图上方相连，后端在图下方分开或靠拢。">
   <defs>
     <radialGradient id="scope-wet"><stop stop-color="#482021"/><stop offset=".62" stop-color="#6a2b27"/><stop offset=".8" stop-color="#b86355"/><stop offset="1" stop-color="#eaaa92"/></radialGradient>
@@ -267,7 +267,7 @@
     <div class="sw-lesson"><span id="locator-note"></span><span id="sw-lesson"></span></div>
   </div>
   <div id="atlas" hidden>
-    <div class="atlas-text"><strong>喉骨架 · 后上方观</strong><p>会厌软骨、甲状软骨和环状软骨各一块。杓状软骨、小角软骨和楔状软骨各有左右一对。</p></div>
+    <div class="atlas-text"><strong>喉骨架 · 后上方观 <span class="en-in" lang="en">Laryngeal skeleton, from behind and above</span></strong><p>会厌软骨、甲状软骨和环状软骨各一块。杓状软骨、小角软骨和楔状软骨各有左右一对。<span class="en-line" lang="en">The epiglottic, thyroid and cricoid cartilages are single. The arytenoid, corniculate and cuneiform cartilages come in left and right pairs.</span></p></div>
     <svg class="ep-bones" role="img" aria-label="从后上方看放大的喉骨架，舌骨在上，三种单块软骨为会厌、甲状和环状软骨，成对的小软骨为楔状、小角和杓状软骨。">
       <g class="ep-sk" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6">
         <path d="M120 318 L120 431 Q196 460 272 431 L272 318Z" fill="var(--ep-breath)" stroke="var(--ep-cart-edge)"/>
@@ -295,13 +295,13 @@
       </g>
       <g class="ep-sk-labels"></g>
     </svg>
-    <p class="tip">找一找两条白色声带。它们的前端相接，后端分别连在两侧的杓状软骨上。换到“呼吸”和“发声”，对比后端分开和靠拢时的声门。</p>
+    <p class="tip">找一找两条白色声带。它们的前端相接，后端分别连在两侧的杓状软骨上。换到“呼吸”和“发声”，对比后端分开和靠拢时的声门。<span class="en-line" lang="en">Find the two white vocal folds. They meet at the front, and each attaches to an arytenoid cartilage at the back. Switch to “Breathe” and “Speak” to compare the glottis when their back ends are apart and together.</span></p>
   </div>
 </section>
 
   <div class="footline">
-    <span>成人解剖教学示意。动作经过放慢，实际吞咽路径与时序因人而异。</span>
-    <details><summary>参考资料</summary><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2597750/" target="_blank" rel="noreferrer">Matsuo &amp; Palmer · Feeding and swallowing</a><a href="https://www.nidcd.nih.gov/news/multimedia/how-does-human-body-produce-voice-and-speech-text-version" target="_blank" rel="noreferrer">NIDCD · Voice and speech</a></details>
+    <span>成人解剖教学示意。动作经过放慢，实际吞咽路径与时序因人而异。<span class="en-line" lang="en">Schematic of adult anatomy for teaching. Movements are slowed down; real swallowing paths and timing vary from person to person.</span></span>
+    <details><summary>参考资料 References</summary><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2597750/" target="_blank" rel="noreferrer">Matsuo &amp; Palmer · Feeding and swallowing</a><a href="https://www.nidcd.nih.gov/news/multimedia/how-does-human-body-produce-voice-and-speech-text-version" target="_blank" rel="noreferrer">NIDCD · Voice and speech</a></details>
   </div>
 </main>
 <footer class="site-footer">

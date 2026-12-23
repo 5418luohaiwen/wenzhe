@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>眼外肌与双眼运动 · WZ Biotech</title>
+  <title>眼外肌与双眼运动 Eye Muscles · WZ Biotech</title>
   <link rel="icon" href="../../favicon.ico">
   <link rel="stylesheet" href="../../inner-pages.css">
   <link rel="stylesheet" href="anatomy.css">
@@ -20,21 +20,21 @@
     </header>
 <main class="wz-anatomy">
   <div class="page-title"><h1>眼外肌与双眼运动</h1><p class="en">Eye Muscles &amp; Binocular Gaze</p></div>
-  <noscript>请使用支持 JavaScript 的浏览器打开这个交互示意图。</noscript>
+  <noscript>请使用支持 JavaScript 的浏览器打开这个交互示意图。 Please enable JavaScript to use this interactive diagram.</noscript>
   <section id="eye-nm7" class="panel" aria-label="眼球运动交互模型">
   <div class="bar">
     <div class="switch" role="group" aria-label="观察方式">
-      <button data-mode="gaze" aria-pressed="true">双眼配合</button>
-      <button data-mode="single" aria-pressed="false">神经与单肌</button>
+      <button data-mode="gaze" aria-pressed="true">双眼配合<small lang="en">Binocular gaze</small></button>
+      <button data-mode="single" aria-pressed="false">神经与单肌<small lang="en">Nerves &amp; muscles</small></button>
     </div>
     <div class="eye-ops">
-      <button data-action="play" disabled>重播</button>
-      <button data-action="center">回正</button>
+      <button data-action="play" disabled>重播<small lang="en">Replay</small></button>
+      <button data-action="center">回正<small lang="en">Center</small></button>
     </div>
   </div>
   <div class="eye-scene">
     <div class="eye-face">
-      <div class="eye-names"><b>本人的右眼 <small>R</small></b><span>面对你</span><b>本人的左眼 <small>L</small></b></div>
+      <div class="eye-names"><b>本人的右眼<small lang="en">Right eye (R)</small></b><span>面对你<small lang="en">Facing you</small></span><b>本人的左眼<small lang="en">Left eye (L)</small></b></div>
       <svg class="both-eyes" viewBox="0 0 704 197" aria-label="从正面观察两眼。画面左侧是本人的右眼。" role="img">
         <defs>
           
@@ -145,35 +145,35 @@
     </div>
     <div class="eye-side">
       <section id="gaze-control" aria-label="选择注视方向">
-        <div class="label">让双眼一起看</div>
-        <p class="sub">按人物本人的左右命名，箭头对应画面。</p>
+        <div class="label">让双眼一起看 <span class="en-in" lang="en">Move both eyes together</span></div>
+        <p class="sub">按人物本人的左右命名，箭头对应画面。<span class="en-line" lang="en">Left and right are the person's own; arrows follow the picture.</span></p>
         <div class="gaze-pad" role="group" aria-label="九个注视方向">
-          <button data-gaze="-1,-1"><i>↖</i>右上</button><button data-gaze="0,-1"><i>↑</i>向上</button><button data-gaze="1,-1"><i>↗</i>左上</button>
-          <button data-gaze="-1,0"><i>←</i>向右</button><button data-gaze="0,0" aria-pressed="true"><i>◎</i>平视</button><button data-gaze="1,0"><i>→</i>向左</button>
-          <button data-gaze="-1,1"><i>↙</i>右下</button><button data-gaze="0,1"><i>↓</i>向下</button><button data-gaze="1,1"><i>↘</i>左下</button>
+          <button data-gaze="-1,-1"><i>↖</i><span>右上<small lang="en">Up-right</small></span></button><button data-gaze="0,-1"><i>↑</i><span>向上<small lang="en">Up</small></span></button><button data-gaze="1,-1"><i>↗</i><span>左上<small lang="en">Up-left</small></span></button>
+          <button data-gaze="-1,0"><i>←</i><span>向右<small lang="en">Right</small></span></button><button data-gaze="0,0" aria-pressed="true"><i>◎</i><span>平视<small lang="en">Straight</small></span></button><button data-gaze="1,0"><i>→</i><span>向左<small lang="en">Left</small></span></button>
+          <button data-gaze="-1,1"><i>↙</i><span>右下<small lang="en">Down-right</small></span></button><button data-gaze="0,1"><i>↓</i><span>向下<small lang="en">Down</small></span></button><button data-gaze="1,1"><i>↘</i><span>左下<small lang="en">Down-left</small></span></button>
         </div>
       </section>
       <section id="muscle-control" hidden aria-label="选择一条脑神经或一块肌肉">
-        <div class="sub">选择演示眼</div>
-        <div class="sides" role="group" aria-label="演示眼"><button data-side="R">右眼</button><button data-side="both">双侧同名肌</button><button data-side="L">左眼</button></div>
-        <div class="sub">选脑神经，高亮它支配的肌肉</div>
+        <div class="sub">选择演示眼 <span class="en-in" lang="en">Choose an eye</span></div>
+        <div class="sides" role="group" aria-label="演示眼"><button data-side="R">右眼<small lang="en">Right eye</small></button><button data-side="both">双侧同名肌<small lang="en">Both eyes</small></button><button data-side="L">左眼<small lang="en">Left eye</small></button></div>
+        <div class="sub">选脑神经，高亮它支配的肌肉<span class="en-line" lang="en">Pick a cranial nerve to highlight its muscles</span></div>
         <div class="nerves" role="group" aria-label="脑神经">
-          <button data-nerve="III" aria-label="动眼神经 Oculomotor nerve"><b>III</b> 动眼</button>
-          <button data-nerve="IV" aria-label="滑车神经 Trochlear nerve"><b>IV</b> 滑车</button>
-          <button data-nerve="VI" aria-label="外展神经 Abducens nerve"><b>VI</b> 外展</button>
+          <button data-nerve="III" aria-label="动眼神经 Oculomotor nerve"><b>III</b> 动眼<small lang="en">Oculomotor</small></button>
+          <button data-nerve="IV" aria-label="滑车神经 Trochlear nerve"><b>IV</b> 滑车<small lang="en">Trochlear</small></button>
+          <button data-nerve="VI" aria-label="外展神经 Abducens nerve"><b>VI</b> 外展<small lang="en">Abducens</small></button>
         </div>
-        <div class="sub">点肌肉，看它单独收缩的效果</div>
+        <div class="sub">点肌肉，看它单独收缩的效果<span class="en-line" lang="en">Pick a muscle to see it act alone</span></div>
         <div class="muscle-buttons" role="group" aria-label="七块肌肉">
-          <button data-which="mr">内直肌</button><button data-which="lr">外直肌</button><button data-which="sr">上直肌</button>
-          <button data-which="ir">下直肌</button><button data-which="so">上斜肌</button><button data-which="io">下斜肌</button>
-          <button data-which="lp">上睑提肌</button>
+          <button data-which="mr">内直肌<small lang="en">Medial rectus</small></button><button data-which="lr">外直肌<small lang="en">Lateral rectus</small></button><button data-which="sr">上直肌<small lang="en">Superior rectus</small></button>
+          <button data-which="ir">下直肌<small lang="en">Inferior rectus</small></button><button data-which="so">上斜肌<small lang="en">Superior oblique</small></button><button data-which="io">下斜肌<small lang="en">Inferior oblique</small></button>
+          <button data-which="lp">上睑提肌<small lang="en">Levator palpebrae superioris</small></button>
         </div>
       </section>
       <div class="tip" aria-live="polite"><strong id="eye-title"></strong><p id="eye-desc"></p></div>
     </div>
     <div class="eye-maps">
       <div class="maps-row">
-        <div class="muscle-map" data-map="R" role="group" aria-label="右眼肌肉"><div class="map-labels"><span></span><button class="ename " data-short="sr" title="右眼上直肌" aria-label="单独演示右眼上直肌"><span class="longname">上直肌</span><span class="shortname">SR</span></button><button class="ename " data-short="so" title="右眼上斜肌" aria-label="单独演示右眼上斜肌"><span class="longname">上斜肌</span><span class="shortname">SO</span></button></div><svg viewBox="0 0 330 210" aria-label="右眼眼外肌正面示意图" role="img"><g transform="translate(330 0) scale(-1 1)">
+        <div class="muscle-map" data-map="R" role="group" aria-label="右眼肌肉"><div class="map-labels"><span></span><button class="ename " data-short="sr" title="右眼上直肌 Superior rectus" aria-label="单独演示右眼上直肌 Superior rectus"><span>上直肌</span><small class="longname" lang="en">Superior rectus</small><small class="shortname" lang="en">SR</small></button><button class="ename " data-short="so" title="右眼上斜肌 Superior oblique" aria-label="单独演示右眼上斜肌 Superior oblique"><span>上斜肌</span><small class="longname" lang="en">Superior oblique</small><small class="shortname" lang="en">SO</small></button></div><svg viewBox="0 0 330 210" aria-label="右眼眼外肌正面示意图" role="img"><g transform="translate(330 0) scale(-1 1)">
           
           <g class="en-geo">
             <path d="M61 57 Q62 16 119 12 M212 12 Q265 20 272 57 M62 153 Q69 190 116 196 M215 196 Q260 190 270 151" class="en-call" opacity=".25"/>
@@ -216,8 +216,8 @@
               <use href="#en7-iris" class="en-rotation"/><use href="#en7-shine" class="en-glint"/>
             </g>
           </g>
-        </g></svg><button class="ename edge left" data-short="lr" title="右眼外直肌" aria-label="单独演示右眼外直肌"><span class="longname">外直肌</span><span class="shortname">LR</span></button><button class="ename edge right" data-short="mr" title="右眼内直肌" aria-label="单独演示右眼内直肌"><span class="longname">内直肌</span><span class="shortname">MR</span></button><div class="map-labels"><button class="ename " data-short="io" title="右眼下斜肌" aria-label="单独演示右眼下斜肌"><span class="longname">下斜肌</span><span class="shortname">IO</span></button><button class="ename " data-short="ir" title="右眼下直肌" aria-label="单独演示右眼下直肌"><span class="longname">下直肌</span><span class="shortname">IR</span></button><span></span></div></div>
-        <div class="muscle-map" data-map="L" role="group" aria-label="左眼肌肉"><div class="map-labels"><button class="ename " data-short="so" title="左眼上斜肌" aria-label="单独演示左眼上斜肌"><span class="longname">上斜肌</span><span class="shortname">SO</span></button><button class="ename " data-short="sr" title="左眼上直肌" aria-label="单独演示左眼上直肌"><span class="longname">上直肌</span><span class="shortname">SR</span></button><span></span></div><svg viewBox="0 0 330 210" aria-label="左眼眼外肌正面示意图" role="img">
+        </g></svg><button class="ename edge left" data-short="lr" title="右眼外直肌 Lateral rectus" aria-label="单独演示右眼外直肌 Lateral rectus"><span>外直肌</span><small class="longname" lang="en">Lateral rectus</small><small class="shortname" lang="en">LR</small></button><button class="ename edge right" data-short="mr" title="右眼内直肌 Medial rectus" aria-label="单独演示右眼内直肌 Medial rectus"><span>内直肌</span><small class="longname" lang="en">Medial rectus</small><small class="shortname" lang="en">MR</small></button><div class="map-labels"><button class="ename " data-short="io" title="右眼下斜肌 Inferior oblique" aria-label="单独演示右眼下斜肌 Inferior oblique"><span>下斜肌</span><small class="longname" lang="en">Inferior oblique</small><small class="shortname" lang="en">IO</small></button><button class="ename " data-short="ir" title="右眼下直肌 Inferior rectus" aria-label="单独演示右眼下直肌 Inferior rectus"><span>下直肌</span><small class="longname" lang="en">Inferior rectus</small><small class="shortname" lang="en">IR</small></button><span></span></div></div>
+        <div class="muscle-map" data-map="L" role="group" aria-label="左眼肌肉"><div class="map-labels"><button class="ename " data-short="so" title="左眼上斜肌 Superior oblique" aria-label="单独演示左眼上斜肌 Superior oblique"><span>上斜肌</span><small class="longname" lang="en">Superior oblique</small><small class="shortname" lang="en">SO</small></button><button class="ename " data-short="sr" title="左眼上直肌 Superior rectus" aria-label="单独演示左眼上直肌 Superior rectus"><span>上直肌</span><small class="longname" lang="en">Superior rectus</small><small class="shortname" lang="en">SR</small></button><span></span></div><svg viewBox="0 0 330 210" aria-label="左眼眼外肌正面示意图" role="img">
           
           <g class="en-geo">
             <path d="M61 57 Q62 16 119 12 M212 12 Q265 20 272 57 M62 153 Q69 190 116 196 M215 196 Q260 190 270 151" class="en-call" opacity=".25"/>
@@ -260,9 +260,9 @@
               <use href="#en7-iris" class="en-rotation"/><use href="#en7-shine" class="en-glint"/>
             </g>
           </g>
-        </svg><button class="ename edge left" data-short="mr" title="左眼内直肌" aria-label="单独演示左眼内直肌"><span class="longname">内直肌</span><span class="shortname">MR</span></button><button class="ename edge right" data-short="lr" title="左眼外直肌" aria-label="单独演示左眼外直肌"><span class="longname">外直肌</span><span class="shortname">LR</span></button><div class="map-labels"><span></span><button class="ename " data-short="ir" title="左眼下直肌" aria-label="单独演示左眼下直肌"><span class="longname">下直肌</span><span class="shortname">IR</span></button><button class="ename " data-short="io" title="左眼下斜肌" aria-label="单独演示左眼下斜肌"><span class="longname">下斜肌</span><span class="shortname">IO</span></button></div></div>
+        </svg><button class="ename edge left" data-short="mr" title="左眼内直肌 Medial rectus" aria-label="单独演示左眼内直肌 Medial rectus"><span>内直肌</span><small class="longname" lang="en">Medial rectus</small><small class="shortname" lang="en">MR</small></button><button class="ename edge right" data-short="lr" title="左眼外直肌 Lateral rectus" aria-label="单独演示左眼外直肌 Lateral rectus"><span>外直肌</span><small class="longname" lang="en">Lateral rectus</small><small class="shortname" lang="en">LR</small></button><div class="map-labels"><span></span><button class="ename " data-short="ir" title="左眼下直肌 Inferior rectus" aria-label="单独演示左眼下直肌 Inferior rectus"><span>下直肌</span><small class="longname" lang="en">Inferior rectus</small><small class="shortname" lang="en">IR</small></button><button class="ename " data-short="io" title="左眼下斜肌 Inferior oblique" aria-label="单独演示左眼下斜肌 Inferior oblique"><span>下斜肌</span><small class="longname" lang="en">Inferior oblique</small><small class="shortname" lang="en">IO</small></button></div></div>
       </div>
-      <div class="eye-lid" hidden><div><b>眼眶侧面</b><p class="sub">上睑提肌在上直肌上方，向前连到上眼皮。</p></div><svg viewBox="0 0 242 101" class="en-art en-cut" role="img" aria-label="眼眶侧面，前方在左。上睑提肌在上直肌上方，向前连到上眼皮。">
+      <div class="eye-lid" hidden><div><b>眼眶侧面 <span class="en-in" lang="en">Orbit, side view</span></b><p class="sub">上睑提肌在上直肌上方，向前连到上眼皮。<span class="en-line" lang="en">The levator palpebrae superioris runs above the superior rectus and forward into the upper eyelid.</span></p></div><svg viewBox="0 0 242 101" class="en-art en-cut" role="img" aria-label="眼眶侧面，前方在左。上睑提肌在上直肌上方，向前连到上眼皮。">
           <g class="en-geo">
             <path d="M25 4 C42 18 93 -17 231 40 L228 47 Q123 7 69 16 Q36 19 28 32Z" fill="var(--faint)" stroke="var(--bone)"/>
             <path d="M117 74 C148 60 184 73 230 56 L231 65 C188 83 146 71 115 83Z" fill="var(--faint)" stroke="var(--bone)"/>
@@ -284,15 +284,15 @@
             </g>
           </g>
         </svg></div>
-      <p class="tiny"><span class="dot"></span>蓝色标出当前观察的肌肉。<span class="dot yellow"></span>黄线标记虹膜原来的正上方。</p>
+      <p class="tiny"><span class="dot"></span>蓝色标出当前观察的肌肉。<span class="dot yellow"></span>黄线标记虹膜原来的正上方。<span class="en-line" lang="en">Blue: the muscle being shown. Yellow line: the original top of the iris.</span></p>
     </div>
   </div>
   <div class="eye-lesson" id="eye-lesson"></div>
 </section>
 
   <div class="footline">
-    <span>眼位与转动幅度为教学示意。手机小图用英文缩写，可点按查看肌肉名称。</span>
-    <details><summary>参考资料</summary><a href="https://eyewiki.aao.org/Sensory_and_Motor_Testing" target="_blank" rel="noreferrer">EyeWiki · Diagnostic positions of gaze</a><a href="https://www.ncbi.nlm.nih.gov/books/NBK573075/table/article-133080.table1/" target="_blank" rel="noreferrer">NCBI · Extraocular muscle actions</a></details>
+    <span>眼位与转动幅度为教学示意。手机小图用英文缩写，点按可查看英文全名。<span class="en-line" lang="en">Eye positions and angles are schematic. Small phone labels use abbreviations; tap one for the full name.</span></span>
+    <details><summary>参考资料 References</summary><a href="https://eyewiki.aao.org/Sensory_and_Motor_Testing" target="_blank" rel="noreferrer">EyeWiki · Diagnostic positions of gaze</a><a href="https://www.ncbi.nlm.nih.gov/books/NBK573075/table/article-133080.table1/" target="_blank" rel="noreferrer">NCBI · Extraocular muscle actions</a></details>
   </div>
 </main>
 <footer class="site-footer">
